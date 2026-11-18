@@ -1,118 +1,117 @@
-export interface IGenericObjectType {
-    [key: string]: string;
-}
+import type { Extent } from '@/geo/api';
+import type { ProvCode, ProvinceInfo, SourceKey } from './dov-tools';
 
 /**
- * FSA / NTS / Address / Name / LatLon
+ * FSA / NTS / Name / LatLon
  */
-export type FlavourKey = 'fsa' | 'nts' | 'add' | 'nme' | 'llg';
+export type FlavourKey = 'fsa' | 'nts' | 'nme' | 'llg';
 
 /**
- * Config object is used by all query classes.
- * this is a flattened version from the actual RAMP config. Easier to bind to.
+ * In latlon.  [lower lon, lower lat, upper lon, upper lat]
  */
-export interface IGeosearchConfig {
-    geoNameUrl: string;
-    geoLocateUrl: string;
-    fsaUrl: string;
-    categories: string[];
+export type BoundingBox = [number, number, number, number];
+
+/**
+ * Extra info about a search term (what the user typed)
+ */
+export interface SearchTermMetadata {
     /**
-     * These are concise codes in a priority order. Anything not in the list will come after codes in the list.
-     * If empty list, the levenshtein sort is used.
+     * Genereal flavour of the search term (if it aligns with one of our special categories)
      */
-    sortOrder: string[];
-    disabledSearchTypes: string[];
-    maxResults: number;
-    officialOnly: boolean;
-    language: string;
-    types: ITypes;
-    provinces: IProvinces;
-    customSources: ICustomSource[];
+    flav: FlavourKey;
+
+    /**
+     * The term with any parsing based on special formats
+     */
+    parsedTerm: string;
+
+    /**
+     * The lat of search term as a number, if the term was a lat/lon.  Zero otherwise.
+     */
+    lat: number;
+
+    /**
+     * The lon of search term as a number, if the term was a lat/lon.  Zero otherwise.
+     */
+    lon: number;
 }
 
 /**
- * Individual record from the geoname service
+ * This is the NrCan / Geogratis service named "geolocator", not the geolocator thing on the browser that doxxes your location.
  */
-export interface INameResponse {
+export interface GeoLocatorServiceResult {
+    key: SourceKey;
+
+    /**
+     * This can be a comma delimited thing of "Name, Near Location, Larger Location"
+     */
     name: string;
-    location: string;
-    province: { code: string };
-    concise: { code: string };
-    latitude: number;
-    longitude: number;
-    bbox: number[];
+
+    /**
+     * Full name, in language of request
+     */
+    province: string;
+
+    /**
+     * In language of request, can be blank
+     */
+    category: string;
+
+    lat: number;
+
+    lng: number;
+
+    bbox: BoundingBox | null;
+
+    /**
+     * Not using these, they seem to vary wildly based on the key of the record
+     */
+    tag: Array<string> | null;
 }
 
-export interface ITypes {
-    allTypes: IGenericObjectType;
-    validTypes: IGenericObjectType;
-    typesFetched: boolean;
-    filterValidTypes(exclude?: string | string[]): IGenericObjectType;
-}
+export interface CustomSearchData {
+    name: string;
 
-export interface IProvinces {
-    provinceList: Array<IProvinceInfo>;
-    listFetched: boolean;
-    fsaToProvince(fsa: string): IProvinceInfo;
-    codeToProvince(provCode: number): IProvinceInfo;
-    nameToProvince(provName: string): IProvinceInfo;
-    abbrToProvince(provAbbr: string): IProvinceInfo;
+    bbox: BoundingBox;
+
+    prov: ProvCode;
 }
 
 /**
  * Custom geosearch search source structure
  *
- * @interface ICustomSource
+ * @interface CustomSearchSource
  * @property {String} code Unique code identifier for the type
  * @property {String} catName Category name for the type
- * @property {(term: string) => Promise<ISearchResult[]>} onSearch Function that searches by a term and returns matching results
+ * @property {(term: string) => Promise<SearchResultItem[]>} onSearch Function that searches by a term and returns matching results
  */
 
-export interface ICustomSource {
-    code: string;
+export interface CustomSearchSource {
+    /**
+     * Category name
+     */
     catName: string;
-    onSearch: (term: string) => Promise<ISearchResult[]>;
+
+    /**
+     * visible name of this source. Will use category name if missing
+     */
+    sourceName: string;
+
+    /**
+     * Searchable data
+     */
+    data: Array<CustomSearchData>;
+
+    /**
+     * Returns results that match the regex
+     */
+    onSearch: (regex: RegExp) => Promise<SearchResultItem[]>;
 }
 
 /**
- * Query result object from geoname service
+ * Individual search result thing
  */
-export interface IRawNameResult {
-    items: INameResponse[];
-}
-
-/**
- * Individual record from the geolocation service
- */
-export interface ILocationResponse {
-    title: string;
-    type?: string;
-    bbox?: number[];
-    geometry: { coordinates: number[] };
-}
-
-export type LocationResponseList = ILocationResponse[];
-
-// used for injecting the desired code in the fsa query url
-export const FSATOKEN = '~FSA~';
-
-export interface IProvinceInfo {
-    /**
-     * Numeric province code
-     */
-    code: number;
-    /**
-     * Province abbreviation
-     */
-    abbr: string;
-
-    /**
-     * Full name
-     */
-    name: string;
-}
-
-export interface ISearchResult {
+export interface SearchResultItem {
     /**
      * Primary display name
      */
@@ -121,34 +120,125 @@ export interface ISearchResult {
     /**
      * What shows on the second line.
      */
-    type: string;
+    category: string;
 
     /**
      * Bounding box to zoom to, in Latlon
      */
-    bbox: Array<number>;
+    bbox: BoundingBox;
+
+    /**
+     * Latitude value
+     */
+    lat: number;
+
+    /**
+     * Longitude value
+     */
+    lon: number;
 
     /**
      * What the source of this entry was
      */
     flav: FlavourKey;
 
-    location: {
-        /**
-         * Not always an actual city. Name of appropriate sub-province location, if one exists
-         */
-        city?: string;
-
-        /**
-         * Province information object
-         */
-        province?: IProvinceInfo;
-    };
+    /**
+     * Origin of the result
+     */
+    source: SourceKey;
 
     /**
+     * Location name of the local area the result is situated in. Typically only present in openstreetmap results
+     */
+    minorLoc?: string;
+
+    /**
+     * Location name of larger area the result is situated in.
+     */
+
+    majorLoc?: string; // this used to be .location.city
+
+    /**
+     * Province information object
+     */
+    province?: ProvinceInfo;
+
+    /**
+     * Match order. -1 if result name matches the search regex (i.e. very good hit).  1 if it does not.
+     */
+    mOrder: number;
+
+    /**
+     * RAMP order. Major buckets of sorting (special results, config category sort)
      * Lower number appears higher in the list
      */
-    order: number;
+    rOrder: number;
+
+    /**
+     * Levenshtein order. Dictates order within a RAMP order bucket.
+     * Lower number appears higher in the list
+     */
+    lOrder: number;
 }
 
-export type SearchResultList = Array<ISearchResult>;
+/**
+ * Result collection of stuff
+ */
+export interface QueryResponse {
+    /**
+     * If our server call failed
+     */
+    serverFailed: boolean;
+
+    /**
+     * Results list
+     */
+    results: Array<SearchResultItem>;
+
+    /**
+     * String form of a regex that will match the search term, accommodating accent characters and omitting forbidden characters
+     */
+    termRegex: string;
+}
+
+/**
+ * Additional filters for a query
+ */
+export interface QueryFilters {
+    /**
+     * Filter a specific source
+     */
+    source?: SourceKey;
+    province?: ProvCode;
+
+    /**
+     * Filter results to this extent.
+     */
+    extent?: Extent;
+}
+
+export interface GeoSearchConfig {
+    /**
+     * Url override
+     */
+    serviceUrl?: string;
+
+    /**
+     * Custom search sources
+     */
+    customSources?: Array<CustomSearchSource>;
+
+    settings?: {
+        /**
+         * Restrict sources from the server.
+         */
+        serviceSources?: Array<SourceKey>;
+
+        /**
+         * Prioritized sort order of categories. Needs to be the name, not old codes.
+         * Things not in the list will come after things in the list.
+         * If monolingual config, put both languages in zippered order.  ["Lake", "Lac", "Road", "Rue"]
+         */
+        sortOrder: Array<string>;
+    };
+}

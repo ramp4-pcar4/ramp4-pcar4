@@ -302,86 +302,31 @@
                 "panelTeleport": {
                     "$ref": "#/$defs/panelTeleport"
                 },
-                "serviceUrls": {
-                    "type": "object",
-                    "properties": {
-                        "geoNames": {
-                            "type": "string",
-                            "default": "https://geogratis.gc.ca/services/geoname/@{language}/geonames.json",
-                            "description": "Endpoint url for geoNames service."
-                        },
-                        "geoLocation": {
-                            "type": "string",
-                            "default": "https://geogratis.gc.ca/services/geolocation/@{language}/locate",
-                            "description": "Endpoint url for geoLocation service."
-                        },
-                        "geoProvince": {
-                            "type": "string",
-                            "default": "https://geogratis.gc.ca/services/geoname/@{language}/codes/province.json",
-                            "description": "Endpoint url for provinces service."
-                        },
-                        "geoTypes": {
-                            "type": "string",
-                            "default": "https://geogratis.gc.ca/services/geoname/@{language}/codes/concise.json",
-                            "description": "Endpoint url for types service."
-                        }
-                    },
-                    "description": "Set of urls for lookup services. Aligns with GeoGratis APIs."
-                },
-                "fsaBoundaries": {
-                    "type": "object",
-                    "properties": {
-                        "serviceUrl": {
-                            "type": "string",
-                            "default": "",
-                            "description": "Endpoint url for an FSA boundary service. ArcServer feature endpoint (e.g. serverpath/service/3/ ). If not provided, will just zoom to the center."
-                        },
-                        "keyField": {
-                            "type": "string",
-                            "default": "",
-                            "description": "Field containing FSA value in the boundary service. Ignored if no service is provided."
-                        }
-                    },
-                    "description": "Optional lookup for FSA boundary locations."
+                "serviceUrl": {
+                    "type": "string",
+                    "default": "",
+                    "description": "Overrides the url to the GeoLocation search api."
                 },
                 "settings": {
                     "type": "object",
                     "properties": {
-                        "categories": {
-                            "type": "array",
-                            "items": {
-                                "type": "string"
-                            },
-                            "default": [],
-                            "description": "Filter the search results based on the type of the geographical names. Allowed values can be found here (if using the Canadian GeoNames Search Service API): http://geogratis.gc.ca/services/geoname/en/codes/concise. Street address type ('ADDR') is also valid."
-                        },
                         "sortOrder": {
                             "type": "array",
                             "items": {
                                 "type": "string"
                             },
                             "default": [],
-                            "description": "The sort order of the defined 'categories'. Any missing categories are appended to the bottom of the sorted list. The results can still be sorted through this option even if there are no categories being filtered."
+                            "description": "The sort order of the result 'categories'. Any missing categories are treated as lowest in the sort order. Values must match the display text."
                         },
-                        "disabledSearchTypes": {
+                        "serviceSources": {
                             "type": "array",
                             "items": {
                                 "type": "string",
-                                "enum": ["NTS", "FSA", "LAT/LNG"]
+                                "enum": ["geonames", "nominatim", "locate", "fsa", "nts", "latlon"]
                             },
                             "uniqueItems": true,
-                            "default": [],
-                            "description": "Disable specific types of searches (NTS, FSA, or LAT/LNG)."
-                        },
-                        "maxResults": {
-                            "type": "number",
-                            "default": 100,
-                            "description": "The maximum number of results to return per request. The Canadian GeoNames Search Service API has a 1000 search limit which will be used as an upper limit of results returned unless another service is being used with a higher limit. The default is 100 results."
-                        },
-                        "officialOnly": {
-                            "type": "boolean",
-                            "default": false,
-                            "description": "Whether to return only official names for the geographic names. Default is false which will return both official names and formerly official names."
+                            "default": ["geonames", "nominatim", "locate", "fsa", "nts", "latlon"],
+                            "description": "Restricts what sources from the GeoLocation search api are allowed."
                         }
                     }
                 },
@@ -391,13 +336,13 @@
                     "items": {
                         "type": "object",
                         "properties": {
-                            "code": {
+                            "sourceName": {
                                 "type": "string",
-                                "description": "Unique code identifier for the type"
+                                "description": "Source name for the data items. catName will be used if missing."
                             },
                             "catName": {
                                 "type": "string",
-                                "description": "Category name for the type (shown in UI)"
+                                "description": "Category name for the data items."
                             },
                             "data": {
                                 "type": "array",
@@ -413,11 +358,28 @@
                                             "items": { "type": "number" },
                                             "minItems": 4,
                                             "maxItems": 4,
-                                            "description": "Bounding box coordinates"
+                                            "description": "Bounding box coordinates in lat/lon. Lower lon, Lower lat, Upper lon, Upper lat"
                                         },
                                         "prov": {
                                             "type": "string",
-                                            "description": "Province or territory code"
+                                            "enum": [
+                                                "AB",
+                                                "BC",
+                                                "IW",
+                                                "MB",
+                                                "NB",
+                                                "NL",
+                                                "NS",
+                                                "NT",
+                                                "NU",
+                                                "ON",
+                                                "PE",
+                                                "QC",
+                                                "SK",
+                                                "UF",
+                                                "YT"
+                                            ],
+                                            "description": "Province or territory abbreviation"
                                         }
                                     },
                                     "required": ["name", "bbox", "prov"]
@@ -425,7 +387,7 @@
                                 "description": "Array of locations and their data"
                             }
                         },
-                        "required": ["code", "catName", "data"]
+                        "required": ["catName", "data"]
                     },
                     "default": []
                 }

@@ -57,10 +57,8 @@ let config = {
                 },
                 geosearch: {
                     settings: {
-                        categories: ['CITY', 'TOWN', 'VILG', 'HAM', 'UNP'],
                         sortOrder: ['HAM', 'CITY'],
-                        disabledSearchTypes: ['FSA'],
-                        maxResults: 30
+                        serviceSources: ['latlon', 'nts', 'geonames', 'locate']
                     }
                 }
             }
