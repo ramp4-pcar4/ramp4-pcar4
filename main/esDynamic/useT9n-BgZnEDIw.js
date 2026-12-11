@@ -1,0 +1,1 @@
+import{r as e}from"./controllers-DFrd4rHn.js";import{a as t}from"./runtime-ZX-G5fxW.js";var n=e(t);export{n as t};

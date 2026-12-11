@@ -1,0 +1,1 @@
+import{r as e}from"./resources3-Bdg2sg0J.js";var t={positionContainer:`position-container`,container:`container`},n=e(`calcite-tooltip`);export{n,t};

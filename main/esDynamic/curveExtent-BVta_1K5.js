@@ -1,0 +1,1 @@
+import{w as e}from"./aaBoundingRect-syfE41k5.js";import{O as t,_ as n,d as r,p as i,r as a}from"./ellipticArc7Utils-Dsq60tt3.js";import{a as o,l as s,n as c,t as l}from"./curveUtils-DgmQsM4W.js";function u(u,d,f){if(s(f))return e(u,d),e(u,f),u;if(o(f))return t(u,d,f);if(l(f)){let e=i(d,f);return n(u,e)}if(c(f)){let e=r(d,f);return n(u,e)}return a(u,d,f)}export{u as t};

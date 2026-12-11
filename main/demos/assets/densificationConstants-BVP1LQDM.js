@@ -1,0 +1,1 @@
+import{hS as e}from"./store-CAv1KIKS.js";function t(){return e(`curve-densification-coarse-segments`)}function n(){return e(`curve-densification-max-segments`)}function r(){return e(`curve-densification-min-segments`)}function i(){return e(`curve-densification-pixel-deviation`)}export{n as i,r as n,i as r,t};

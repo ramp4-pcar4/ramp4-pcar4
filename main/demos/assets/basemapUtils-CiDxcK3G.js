@@ -1,0 +1,1 @@
+import"./Collection-BJk0Xkdc.js";import"./store-CAv1KIKS.js";import"./utils-LZXR2G7Q.js";import"./basemapDefinitions-C90EvtmG.js";function e(e,t){return e.allLayerViews.find(e=>e.uid===t)?.layer.parent===e.map?.basemap}export{e as t};

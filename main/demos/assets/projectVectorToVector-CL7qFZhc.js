@@ -1,0 +1,1 @@
+import{n as e}from"./projectionUtils-CZBZL7Zj.js";import{t}from"./SpatialReference-Dh2JwMYM.js";import{Gs as n,Ro as r}from"./store-CAv1KIKS.js";import{t as i}from"./projectPointToVector-C2qbaiwU.js";function a(t,r,a,s){return r==null||s==null||t.length<2?!1:e(r,s)?n(t,r,0,a,s,0,1):(o.x=t[0],o.y=t[1],o.z=t[2],o.spatialReference=r,i(o,a,s))}var o=r(0,0,0,t.WGS84);export{a as t};
