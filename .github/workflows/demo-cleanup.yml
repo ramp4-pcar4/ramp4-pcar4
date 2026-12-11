@@ -92,6 +92,11 @@ jobs:
                   path: '.'
                   retention-days: 1
 
+            - name: Wait for artifact listing
+              # https://github.com/actions/deploy-pages/issues/451#issuecomment-7158415541
+              run: |
+                  sleep 40
+
             - name: Setup Pages
               if: env.changes == 'true'
               uses: actions/configure-pages@v6
