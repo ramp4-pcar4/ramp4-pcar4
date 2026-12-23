@@ -1,0 +1,1 @@
+import{Ly as e}from"./store-CAv1KIKS.js";import{c as t,n,t as r}from"./decorators-ClrG5N8Y.js";var i=class extends t{constructor(e){super(e)}};e([r()],i.prototype,`length`,void 0),e([r()],i.prototype,`verticalLength`,void 0),e([r()],i.prototype,`area`,void 0),e([r()],i.prototype,`volume`,void 0),i=e([n(`esri.views.interactive.support.Units`)],i);var a=i;export{a as t};

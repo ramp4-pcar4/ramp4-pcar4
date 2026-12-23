@@ -1,0 +1,1 @@
+import{C as e,D as t,E as n,R as r}from"./runtime-ZX-G5fxW.js";var i=n(class extends t{constructor(){super(...arguments),this.key=r}render(e,t){return this.key=e,t}update(t,[n,r]){return n!==this.key&&(e(t),this.key=n),r}});export{i as t};

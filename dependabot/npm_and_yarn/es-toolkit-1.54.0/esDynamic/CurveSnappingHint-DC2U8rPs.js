@@ -1,0 +1,1 @@
+import{s as e}from"./vec3-BT-JwC7A.js";import{p as t}from"./curveUtils-DgmQsM4W.js";import{n}from"./LineSnappingHint-C3ZlVOVm.js";var r=class r extends n{constructor(e,t,n=1){super(!1,n),this.start=e,this.curve=t}equals(n){return n instanceof r&&e(this.start,n.start)&&t(this.curve,n.curve)&&this.isDraped===n.isDraped&&this.domain===n.domain}};export{r as t};

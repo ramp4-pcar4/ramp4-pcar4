@@ -1,0 +1,1 @@
+import{n as e}from"./OperatorTouches-BP8Xw0XV.js";import"./store-DhUviPi-.js";import{c as t,r as n}from"./jsonConverter-DoHO_Kyf.js";var r=new e;function i(e,t,n){return r.execute(e,t,n,null)}function a(e,r){let a=n(e);return i(a.getGeometry(),t(r),a.getSpatialReference())}export{a as touchesExecute};

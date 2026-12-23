@@ -1,0 +1,1 @@
+import{Vu as e,id as t}from"./store-CAv1KIKS.js";var n=new e;function r(e,r){return n.executeMany(new t(e),r,null).next()}export{r as executeMany};

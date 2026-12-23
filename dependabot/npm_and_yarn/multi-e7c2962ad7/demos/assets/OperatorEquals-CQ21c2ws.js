@@ -1,0 +1,1 @@
+import{eu as e,mu as t}from"./store-CAv1KIKS.js";var n=class extends t{getOperatorType(){return 2}execute(t,n,r,i){return e(t,n,r,3,i)}};export{n as OperatorEquals};

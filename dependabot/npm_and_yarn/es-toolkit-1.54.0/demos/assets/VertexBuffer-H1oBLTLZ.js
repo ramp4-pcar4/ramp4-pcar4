@@ -1,0 +1,1 @@
+import{c as e}from"./VertexArrayObject-9bzOA8-x.js";var t=class extends e{constructor(e,t,n,r=35044){super(e,34962,r,n),this.layout=t}};export{t};

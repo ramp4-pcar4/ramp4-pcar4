@@ -1,0 +1,1 @@
+import{Cc as e}from"./store-DhUviPi-.js";import{c as t,r as n}from"./jsonConverter-DoHO_Kyf.js";function r(r,i){let a=n(r);return e(a.getGeometry(),t(i),a.getSpatialReference())}export{r as intersectsExecute};

@@ -1,0 +1,1 @@
+import{l as e}from"./screenUtils-B2PsCo9z.js";import"./vec2-CnYsMZNX.js";import{C as t}from"./vec3-BT-JwC7A.js";import{r as n}from"./vec3f64-CPwFCDhV.js";import{l as r}from"./elevationInfoUtils-WfaBelUv.js";function i(e,i,o,s,c=n()){let l=t(a,e);return l[2]=r(s,l,i,o)||0,s.renderCoordsHelper.toRenderCoords(l,i,c),c}var a=n();e(),e();export{i as t};

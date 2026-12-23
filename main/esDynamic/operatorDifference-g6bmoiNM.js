@@ -1,0 +1,1 @@
+import{r as e}from"./rolldown-runtime-DsPmjQRF.js";import"./Point2D-D2e7Yi8z.js";import{ot as t}from"./UnitFactory-B0XImMri.js";import"./MultiPathImpl-Dkjro6bc.js";var n=e({execute:()=>i}),r=new t;function i(e,t,n){return r.execute(e,t,n,null)}function a(){return r.supportsCurves()}export{n,i as r,a as t};

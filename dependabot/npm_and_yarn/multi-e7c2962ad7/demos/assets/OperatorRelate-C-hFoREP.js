@@ -1,0 +1,1 @@
+import{Eu as e,Ol as t,Ou as n,zl as r}from"./store-CAv1KIKS.js";var i=class{supportsCurves(){return!0}getOperatorType(){return 1}execute(t,n,r,i,a){return e(t,n,r,i,a)}isValidDE9IM(e){return n(e)===0}accelerateGeometry(e,n,r){return t(e,n,r)}canAccelerateGeometry(e){return r(e)}};export{i as OperatorRelate};

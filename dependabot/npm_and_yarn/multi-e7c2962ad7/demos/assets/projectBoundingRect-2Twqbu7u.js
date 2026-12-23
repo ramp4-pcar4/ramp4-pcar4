@@ -1,0 +1,1 @@
+import{Gs as e,Hp as t,Zg as n}from"./store-CAv1KIKS.js";import{x as r}from"./aaBoundingRect-B5qM0x3V.js";function i(t,i,o,s){return t==null?!1:n(i,s)?(r(o,t),!0):(a[0]=t[0],a[1]=t[1],a[2]=0,!e(a,i,0,a,s,0)||(o[0]=a[0],o[1]=a[1],a[0]=t[2],a[1]=t[3],a[2]=0,!e(a,i,0,a,s,0))?!1:(o[2]=a[0],o[3]=a[1],!0))}var a=t();export{i as t};

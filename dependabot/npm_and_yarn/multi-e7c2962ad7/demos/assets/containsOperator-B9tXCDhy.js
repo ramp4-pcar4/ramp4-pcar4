@@ -1,0 +1,1 @@
+import{n as e}from"./operatorContains-BcUD1UqL.js";import"./store-CAv1KIKS.js";import{c as t,r as n}from"./jsonConverter-BzRpQ1Vz.js";function r(r,i){let a=n(r);return e(a.getGeometry(),t(i),a.getSpatialReference())}export{r as containsExecute};

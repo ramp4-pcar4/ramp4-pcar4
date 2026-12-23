@@ -1,0 +1,1 @@
+import{r as e}from"./controllers-CStU690c.js";import{Kr as t}from"./store-CAv1KIKS.js";var n=e(t);export{n as t};

@@ -1,0 +1,1 @@
+import{execute as e,supportsCurves as t}from"./operatorLabelPoint-Cx10gacu.js";import{a as n,n as r,o as i}from"./apiConverter-Do51nE05.js";import"./deprecatedOperator-ltp0fziX.js";function a(t){return r(e(n(t)),i(t))}t();export{a as labelPointExecute};

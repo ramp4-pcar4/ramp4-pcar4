@@ -1,0 +1,1 @@
+import{Ly as e}from"./store-CAv1KIKS.js";import{n as t}from"./decorators-ClrG5N8Y.js";import{n}from"./FeatureLikeLayerView-BwfWwMyE.js";import{t as r}from"./FeatureLayerView-CyZUimBw.js";var i=class extends n(r){};i=e([t(`esri.views.2d.layers.DimensionFeatureLayerView2D`)],i);var a=i;export{a as default};
