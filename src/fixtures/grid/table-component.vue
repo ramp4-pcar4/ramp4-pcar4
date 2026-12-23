@@ -352,7 +352,7 @@
                 class="ag-theme-material flex-grow"
                 :enableCellTextSelection="true"
                 :accentedSort="true"
-                :localeText="locale === 'en' ? AG_GRID_LOCALE_EN : AG_GRID_LOCALE_FR"
+                :localeText="locale === 'en' ? AG_GRID_LOCALE_EN_US : AG_GRID_LOCALE_FR_FR"
                 :gridOptions="agGridOptions"
                 :columnDefs="columnDefs"
                 :rowData="rowData"
@@ -363,6 +363,7 @@
                 @cell-key-press="onCellKeyPress"
                 :doesExternalFilterPass="doesExternalFilterPass"
                 :isExternalFilterPresent="isExternalFilterPresent"
+                :enable-filter-handlers="true"
                 :tabIndex="-1"
             />
         </div>
@@ -418,7 +419,7 @@ import CustomButtonRendererV from './templates/custom-button-renderer.vue';
 import CellRendererV from './templates/cell-renderer.vue';
 
 // grid locales
-import { AG_GRID_LOCALE_EN, AG_GRID_LOCALE_FR } from '@ag-grid-community/locale';
+import { AG_GRID_LOCALE_EN_US, AG_GRID_LOCALE_FR_FR } from '@ag-grid-community/locale';
 
 import { debounce } from 'es-toolkit/function';
 
