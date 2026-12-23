@@ -74,7 +74,7 @@ onBeforeMount(() => {
 // Use Options API instead, fixes console warnings
 export default {
     methods: {
-        onParentModelChanged() {}
+        refresh() {}
     }
 };
 </script>
