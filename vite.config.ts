@@ -7,7 +7,7 @@ import ViteMinifyEsPlugin from './scripts/vite-minify-es-plugin.js';
 import ViteCssFontRemovalPlugin from './scripts/vite-css-font-remover-plugin.js';
 import { resolve } from 'path';
 import pkg from './package.json' with { type: 'json' };
-import dts from 'vite-plugin-dts';
+import dts from 'unplugin-dts/vite';
 
 const distName = resolve(import.meta.dirname, process.env.DIST_NAME || 'dist');
 
