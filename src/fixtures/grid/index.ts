@@ -11,7 +11,7 @@ class GridFixture extends GridAPI {
             {
                 grid: {
                     screens: {
-                        'grid-screen': () => markRaw(import('./screen.vue'))
+                        'grid-screen': () => markRaw(import('./grid-screen.vue'))
                     },
                     style: {
                         width: '450px'
