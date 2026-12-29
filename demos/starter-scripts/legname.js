@@ -266,47 +266,7 @@ let config = {
                     }
                 },
                 geosearch: {
-                    enabled: true,
-                    settings: {
-                        categories: [
-                            'CITY',
-                            'HAM',
-                            'IR',
-                            'LTM',
-                            'MUN1',
-                            'MUN2',
-                            'PROV',
-                            'STM',
-                            'TERR',
-                            'TOWN',
-                            'UTM',
-                            'VILG',
-                            'UNP'
-                        ],
-                        sortOrder: [
-                            'CITY',
-                            'HAM',
-                            'IR',
-                            'LTM',
-                            'MUN1',
-                            'MUN2',
-                            'PROV',
-                            'STM',
-                            'TERR',
-                            'TOWN',
-                            'UTM',
-                            'VILG',
-                            'UNP'
-                        ],
-                        maxResults: 1000,
-                        officialOnly: true
-                    },
-                    serviceUrls: {
-                        geoNames: 'https://geogratis.gc.ca/services/geoname/en/geonames.json',
-                        geoLocation: 'https://geogratis.gc.ca/services/geolocation/en/locate?q=',
-                        provinces: 'https://geogratis.gc.ca/services/geoname/en/codes/province.json',
-                        types: 'https://geogratis.gc.ca/services/geoname/en/codes/concise.json'
-                    }
+                    enabled: true
                 }
             },
             panels: {

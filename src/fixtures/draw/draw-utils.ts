@@ -14,6 +14,8 @@ import type { DrawBufferSettings, DrawStyleSettings } from './settings';
 import { clamp, rgba } from './settings';
 import { useDrawStore } from './store';
 
+// TODO this needs this.$vApp.$pinia param
+//      which means prob need to make this an instance-bound module thing. ugly
 const drawStore = useDrawStore();
 
 export const createDrawSymbol = (geometryType: string | undefined, style: DrawStyleSettings): EsriSymbol => {

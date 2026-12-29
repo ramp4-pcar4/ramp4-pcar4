@@ -90,7 +90,7 @@ export enum GlobalEvents {
 
     /**
      * Fires when a result in GeoSearch is selected and zoomed to.
-     * Payload: `({ zoomPromise: Promise<void>, searchItem: ISearchResult })`
+     * Payload: `({ zoomPromise: Promise<void>, searchItem: SearchResultItem })`
      */
     GEOSEARCH_ZOOM = 'geosearch/zoom',
 

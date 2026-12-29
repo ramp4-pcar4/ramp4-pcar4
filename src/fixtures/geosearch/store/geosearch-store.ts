@@ -1,166 +1,181 @@
-import type { MapExtent, QueryParams } from './geosearch-state';
 import { defineStore } from 'pinia';
-import { GeoSearchUI } from './geosearch.feature';
 import { computed, ref } from 'vue';
-import type { IProvinceInfo, ISearchResult } from '../definitions';
-
-/**
- * Helper function that filters based on query parameters.
- *
- * @function filter
- * @param {Boolean} visibleOnly Apply map extent filters
- * @param {Object}  queryParams Contains which filter to process
- * @param {Array}   data        An array of results from the query
- */
-function filter(visibleOnly: boolean, queryParams: QueryParams, data: Array<any>) {
-    if (visibleOnly && queryParams.extent) {
-        // ensure bbox boundaries are within the current map extent properties
-        const extent = queryParams.extent!;
-        data = data.filter(
-            r =>
-                r.bbox[0] <= extent.xmax &&
-                r.bbox[1] <= extent.ymax &&
-                r.bbox[2] >= extent.xmin &&
-                r.bbox[3] >= extent.ymin
-        );
-    }
-    if (queryParams.province && queryParams.province !== '...') {
-        data = data.filter(r => r.location.province?.name && r.location.province.name === queryParams.province);
-    }
-    if (queryParams.type && queryParams.type !== '...') {
-        data = data.filter(r => r.type === queryParams.type);
-    }
-    return data;
-}
+import type { CustomSearchSource, GeoSearchConfig, QueryFilters, SearchResultItem } from '../definitions';
+import type { ProvCode, ProvinceInfo, SourceInfo, SourceKey } from '../dov-tools';
+import { fsaToProvLookup, provinceData, sourceNameData } from '../dov-tools';
+import { cleanSearchTerm, filterResults, makeSRI, searchOrchestrator } from '../search-logic';
+import type { Extent } from '@/geo/api';
 
 export const useGeosearchStore = defineStore('geosearch', () => {
-    // NOTE this is just defining the reactive instance of GSUI. The lang gets properly set in .initService()
-    const GSservice = ref<GeoSearchUI>(new GeoSearchUI('en', undefined));
-    const queryParams = ref<QueryParams>({
-        type: '',
-        province: '',
+    /**
+     * Active filters on the UI
+     */
+    const queryParams = ref<QueryFilters>({
+        source: '..',
+        province: '..',
         extent: undefined
     });
-    const resultsVisible = ref<boolean>(false);
+
+    /**
+     * State of the "results in the map extent" filter check
+     */
+    const filterByExtent = ref<boolean>(false);
+
+    /**
+     * What the user has typed in the search box. Not cleaned up
+     */
     const searchVal = ref<string>('');
+
+    /**
+     * searchVal, but with magic regex applied. Used for highlighting the search term in the result list
+     */
     const searchRegex = ref<string>('');
+
+    /**
+     * Tracks previous search, used to tell if new search is actually different or just whitepace changes / tomfoolery
+     */
     const lastSearchVal = ref<string>('');
 
     /**
      * This represents the active, visible search (typed words and any filters)
      */
-    const searchResults = ref<Array<ISearchResult>>([]);
+    const filteredResults = ref<Array<SearchResultItem>>([]);
 
     /**
      * This is the contents of the last server search result from the current search term.
      * Is used as input for local filters (like bounding box, province, etc) without re-querying the services.
      */
-    const savedResults = ref<Array<ISearchResult>>([]);
+    const unfilteredResults = ref<Array<SearchResultItem>>([]);
 
     /**
      * When true, shows the loading indicator
      */
     const loadingResults = ref<boolean>(false);
-    const failedServices = ref<Array<string>>([]);
 
     /**
-     * Fetches the list of all possible provinces in a geoName query. Province objects contain the following properties:
-     * code: numeric province code (i.e. ontario is 35)
-     * abbr: short hand notation (Ontario is ON)
-     * name: full province name
-     *
-     * @return {Promise<Array>} a promise that resolves to a list of all provinces in the form
+     * If our service call failed
      */
-    const getProvinces = computed<Promise<Array<IProvinceInfo>>>(() =>
-        GSservice.value.fetchProvinces().then(provs => {
-            provs.sort((provA, provB) => provA.name.localeCompare(provB.name, undefined, { sensitivity: 'case' }));
-            return provs;
-        })
-    );
+    const failedService = ref<boolean>(false);
+
+    const serviceUrl = ref<string>('');
 
     /**
-     * Fetches the list of all possible types in a geoName query. Returned type objects contain the following properties:
-     * code: short form code (i.e. TERR)
-     * name: full type name (i.e. Territory)
-     *
-     * @function getTypes
-     * @return {Promise<Array>} a promise that resolves to a list of all types in the form
+     * The server sources we are willing to entertain. Custom source keys should not enter into this list
      */
-    const getTypes = computed<Promise<Array<any>>>(
-        () =>
-            new Promise(resolve => {
-                GSservice.value.fetchTypes().then((types: Array<any>) => {
-                    types.sort((typeA: any, typeB: any) =>
-                        typeA.name.localeCompare(typeB.name, undefined, { sensitivity: 'case' })
-                    );
-                    resolve(types);
-                });
-            })
-    );
-
-    function initService(lang: string, config: any) {
-        GSservice.value = new GeoSearchUI(lang, config);
-    }
-
-    function cleanVal(val: string) {
-        return val
-            .normalize('NFD')
-            .replace(/[\u0300-\u036f]/g, '')
-            .toLowerCase();
-    }
+    const serviceSources = ref<Array<SourceKey>>([]);
 
     /**
-     * Runs the geosearch query to update visible search and the saved results.
-     *
-     * @function runQuery
-     * @param {boolean} forceReRun whether to force the server query (i.e. the typed-in search) to run again
+     * Allows a custom prioritization of results based on the category value. Uses the visible term.
      */
-    function runQuery(forceReRun?: boolean): void {
-        // set loading flag to true and turn off when reach return
-        loadingResults.value = true;
-        // Replace bad characters with empty string because the default geocratis service
-        // returns rubbish results if any of these characters are used, so we ignore them.
-        const cleanedSearchVal = searchVal.value.replace(/["!*$+?^{}()|[\]\\]/g, '').trim();
-        if (!cleanedSearchVal) {
-            searchResults.value = [];
-            savedResults.value = [];
-            loadingResults.value = false;
-        } else {
-            // run new query if different search term is entered
-            if ((cleanedSearchVal && cleanedSearchVal !== lastSearchVal.value) || forceReRun) {
-                // watch for provinces and types to finish loading
-                const watcher = setInterval(() => {
-                    if (GSservice.value.config.provinces.listFetched && GSservice.value.config.types.typesFetched) {
-                        clearInterval(watcher);
-                        GSservice.value.query(`${cleanedSearchVal}*`).then((data: any) => {
-                            failedServices.value = data.failedServs;
-                            // store data for current search term
-                            lastSearchVal.value = cleanedSearchVal;
-                            savedResults.value = data.results;
+    const categorySort = ref<Array<string>>([]);
 
-                            // replace old saved results
-                            const filteredData = filter(
-                                resultsVisible.value,
-                                //@ts-expect-error TODO: explain why this is needed or remove
-                                queryParams.value,
-                                savedResults.value
-                            );
-                            searchResults.value = filteredData || [];
-                            loadingResults.value = false;
-                        });
+    /**
+     * Any registered custom sources
+     */
+    const customSources = ref<Array<CustomSearchSource>>([]);
+
+    /**
+     * Timestamp for tracking the most recent web request to GeoLocation service
+     */
+    const raceTimer = ref<number>(0);
+
+    // TODO ideally we wouldn't need this and could just bind to the reactive instance.$i18n.locale.value
+    //      It seems stores are not tied to the instance (maybe?), so doing this for now.
+    //      If there is a smart way to link it, do so cuz this is a bit silly
+    /**
+     * The active language.
+     */
+    const gsLang = ref<'en' | 'fr'>('en');
+
+    const sortyMcGhee = (itemA: ProvinceInfo | SourceInfo, itemB: ProvinceInfo | SourceInfo): number =>
+        itemA.name.localeCompare(itemB.name, undefined, { sensitivity: 'case' });
+
+    /**
+     * Returns the list of province code/name objects in the active language, sorted by name
+     */
+    const provinceList = computed<Array<ProvinceInfo>>(() => provinceData[gsLang.value].toSorted(sortyMcGhee));
+
+    /**
+     * Returns the list of valid sources code/name objects in the active language, sorted by name
+     */
+    const sourceList = computed<Array<SourceInfo>>(() => {
+        const uniqueCustomSauces = new Set(customSources.value.map(cs => cs.sourceName || cs.catName));
+
+        const visibleServerSauces = sourceNameData[gsLang.value].filter(
+            s => s.code === '..' || serviceSources.value.includes(s.code)
+        );
+
+        const theWholeFamily = visibleServerSauces.concat(
+            Array.from(uniqueCustomSauces).map(usName => ({ code: usName, name: usName }) as SourceInfo)
+        );
+
+        return theWholeFamily.toSorted(sortyMcGhee);
+    });
+
+    /**
+     * Sets up things with a new config / new language
+     * @param lang
+     * @param config
+     */
+    function initService(lang: string, config: GeoSearchConfig = {}) {
+        gsLang.value = lang as 'en' | 'fr';
+
+        serviceUrl.value = config.serviceUrl || 'https://geolocator.api.geo.ca/';
+
+        if (serviceUrl.value.at(-1) !== '/') {
+            serviceUrl.value = serviceUrl.value + '/';
+        }
+
+        // NOTE: empty array is valid. This is the setting to force geosearch to only use custom sources.
+        serviceSources.value = config.settings?.serviceSources ?? [
+            'geonames',
+            'locate',
+            'nominatim',
+            'fsa',
+            'nts',
+            'latlon'
+        ];
+
+        categorySort.value = config.settings?.sortOrder ?? [];
+
+        if (config.customSources?.length) {
+            customSources.value = config.customSources.map(src => {
+                if (!Array.isArray(src.data)) {
+                    src.data = [];
+                }
+
+                // IDEA: would it be faster to pre-compute all the SearchResultItems once?
+                //       would save us generating these objects every search.
+                //       would keep larger objects in memory tho, especially if only a few
+                //       things ever get searched.
+                //       The province lookup is the only non-basic call in the object construction
+
+                return {
+                    ...src,
+                    onSearch: async (searchTermRegex: RegExp): Promise<SearchResultItem[]> => {
+                        return src.data
+                            .filter(item => searchTermRegex.test(item.name))
+                            .map<SearchResultItem>(item => {
+                                const r = makeSRI(
+                                    item.name,
+                                    'nme',
+                                    // cheating. we can't know 3rd party sources at compile time so force the "its a key"
+                                    src.sourceName as SourceKey,
+                                    item.bbox,
+                                    (item.bbox[1] + item.bbox[3]) / 2,
+                                    (item.bbox[0] + item.bbox[2]) / 2,
+                                    src.catName,
+                                    0,
+                                    '',
+                                    '',
+                                    abbrToProvince(item.prov)
+                                );
+                                r.mOrder = -1; // we matched the regex. Setting this here saves us from regexing again in the master sorter.
+                                return r;
+                            });
                     }
-                }, 250);
-            } else {
-                // otherwise no new search term so we only need to filter on query param values
-                const filteredData = filter(
-                    resultsVisible.value,
-                    //@ts-expect-error TODO: explain why this is needed or remove
-                    queryParams.value,
-                    savedResults.value
-                );
-                searchResults.value = filteredData || [];
-                loadingResults.value = false;
-            }
+                };
+            });
         }
     }
 
@@ -168,149 +183,218 @@ export const useGeosearchStore = defineStore('geosearch', () => {
      * Update province filter value.
      *
      * @function setProvince
-     * @param   {object}   payload an object with two properties - province (the province to set) and
-     * forceReRun (whether to force the query to run again)
      */
-    function setProvince(payload: { province?: string; forceReRun?: boolean }): void {
-        queryParams.value.province = typeof payload.province === 'undefined' ? '' : payload.province;
+    function setProvince(newProvince: ProvCode): void {
+        queryParams.value.province = newProvince || '..';
         // run query after province filter changes
-        runQuery(payload.forceReRun);
+        runQueryOnUI();
     }
 
     /**
-     * Update type filter value.
+     * Update source filter value.
      *
-     * @function setType
-     * @param   {object}    payload   an object with two properties - type (the type to set) and
-     * forceReRun (whether to force the query to run again)
      */
-    function setType(payload: { type?: string; forceReRun?: boolean }): void {
-        queryParams.value.type = typeof payload.type === 'undefined' ? '' : payload.type;
+    function setSource(newSource: SourceKey): void {
+        queryParams.value.source = newSource || '..';
         // run query after type filter changes
-        runQuery(payload.forceReRun);
+        runQueryOnUI();
     }
 
     /**
-     * Update current search val and last search val.
+     * Reset both province and source filters
+     */
+    function clearProvSourceFilters(): void {
+        // do this in combo method to avoid re-running the query twice
+        queryParams.value.province = '..';
+        queryParams.value.source = '..';
+        runQueryOnUI();
+    }
+
+    /**
+     * Update current search val, updates the regex for hilighting
      *
      * @function setSearchTerm
      * @param   {string}    searchTerm  current geosearch search value term
      */
     function setSearchTerm(searchTerm: string): void {
-        lastSearchVal.value = searchVal.value.replace(/["!*$+?^{}()|[\]\\]/g, '').trim();
         searchVal.value = searchTerm;
+
         // run query after search term changes
-        runQuery();
-    }
-
-    /**
-     * Update the regex that search result items use for determining what to highlight
-     * (accounting for character accents).
-     *
-     *
-     * @function setSearchRegex
-     * @param {string} searchTerm current geosearch search value term
-     */
-    function setSearchRegex(searchTerm: string): void {
-        // List of all character accents
-        // (NOTE: probably not a comprehensive list, add more as encountered)
-        const accentedChars: { [key: string]: string } = {
-            a: 'àáâãäåāăąǎȁȃȧạảấầẩẫậắằẳẵặ',
-            b: 'ḃɓḅḇ',
-            c: 'çćĉċč',
-            d: 'ďḋḍḏḑḓ',
-            e: 'èéêëēĕėęěȅȇẹẻẽếềểễệ',
-            f: 'ƒḟ',
-            g: 'ĝğġģǧǵḡ',
-            h: 'ĥȟḣḥḧḩḫẖ',
-            i: 'ìíîïĩīĭįıȉȋịỉĩ',
-            j: 'ĵǰɉ',
-            k: 'ķĸƙḳḵ',
-            l: 'ĺļľŀłḷḹḻḽ',
-            m: 'ḿṁṃ',
-            n: 'ñńņňŉŋǹṅṇṉṋ',
-            o: 'òóôõöōŏőơǒǫǭȍȏȯọỏốồổỗộớờởỡợ',
-            p: 'ṕṗ',
-            r: 'ŕŗřȑȓṛṝṟ',
-            s: 'śŝşšșṡṣṥṧṩ',
-            t: 'ţťŧțṫṭṯṱẗ',
-            u: 'ùúûüũūŭůűųưǔǖǘǚǜȕȗụủứừửữự',
-            v: 'ṽṿ',
-            w: 'ẁẃŵẅẇẉẋ',
-            x: 'ẋẍ',
-            y: 'ỳýŷÿỹȳẏẙỵỷỹ',
-            z: 'źżžẑẓẕ'
-        };
-
-        // Strip out all accents first, to make life easier
-        // For highlighting purposes, we want to treat accented characters as normal ones & vice versa
-        searchTerm = cleanVal(searchTerm);
-
-        searchRegex.value = searchTerm
-            .trim()
-            .split(/\s+/)
-            .map(word =>
-                Array.from(word)
-                    .map(c => {
-                        // If character has accents, add them as equivalent replacements to the regex
-                        if (Object.keys(accentedChars).includes(c)) {
-                            return '[' + c + accentedChars[c] + ']';
-                        }
-
-                        // Replace bad characters with empty string
-                        // Escape special regex characters (like '.'), so the string isn't broken
-                        return c.replace(/["$!*+?^{}()|[\]\\]/g, '').replace(/[.\\]/g, '\\$&');
-                    })
-                    .join('')
-            )
-            .join('|');
+        runQueryOnUI();
     }
 
     /**
      * Toggle map extent filter.
      *
      * @function setMapExtent
-     * @param {MapExtent} mapExtent current map extent info
+     * @param {MapExtentFilter} mapExtent current map extent info
      */
-    function setMapExtent(mapExtent: MapExtent): void {
-        // if results should be filtered by current map view
-        if (mapExtent.visible !== undefined) {
-            resultsVisible.value = mapExtent.visible;
-        }
-        // re-project current extent object with lat/lon WKID number
-        // NOTE: after removal of geoapi, the projection code is now accessed via the instance api.
-        //       since no one could answer if we are allowed to reference the api in the store, we instead
-        //       have the caller pre-project to lat long and add a rule that only lat long extents
-        //       can be provided to the store.
+    function setMapExtent(mapExtent: Extent | undefined): void {
+        if (filterByExtent.value) {
+            if (mapExtent && mapExtent.sr?.wkid !== 4326) {
+                throw new Error('an extent that was not projected to wkid 4326 was passed to the geosearch store');
+            }
 
-        if (mapExtent.extent.sr.wkid !== 4326) {
-            throw new Error('an extent that was not projected to wkid 4326 was passed to the geosearch store');
+            queryParams.value.extent = mapExtent;
+
+            // re-run query
+            runQueryOnUI();
         }
-        queryParams.value.extent = mapExtent.extent;
+    }
+
+    /**
+     * Toggle map extent filter.
+     *
+     * @function setMapExtent
+     * @param {MapExtentFilter} mapExtent current map extent info
+     */
+    function setMapExtentCheckbox(toggleValue: boolean): void {
+        filterByExtent.value = toggleValue;
+
+        if (!toggleValue) {
+            // if turned off, remove the extent from the filter
+            queryParams.value.extent = undefined;
+        }
+
         // run query after toggling map extent filters
-        runQuery();
+        runQueryOnUI();
+    }
+
+    /**
+     * Get the province information for a province name
+     * @param provName the name in the active language
+     */
+    function nameToProvince(provName: string): ProvinceInfo {
+        return provinceData[gsLang.value].find(pvi => pvi.name === provName)!;
+    }
+
+    /**
+     * Get the province information for a province abbreviation
+     * @param provAbbr the prov abbreviation
+     */
+    function abbrToProvince(provAbbr: ProvCode): ProvinceInfo {
+        return provinceData[gsLang.value].find(pvi => pvi.code === provAbbr)!;
+    }
+
+    /**
+     * Get the province information for a province abbreviation
+     * @param provAbbr the prov abbreviation
+     */
+    function sourceKeyToName(sourceKey: SourceKey): string {
+        return sourceList.value.find(si => si.code === sourceKey)?.name || '';
+    }
+
+    /**
+     * Get the province information belonging to an FSA
+     * @param fsa three-char FSA
+     */
+    function fsaToProvince(fsa: string): ProvinceInfo {
+        // NOTE this really isn't used anymore, since the new fsa server source provides province.
+        //      could delete, could keep as it might be useful somehow?
+        let provCode: ProvCode;
+
+        const fancyFSA = fsa.toUpperCase();
+        const firstLetter = fancyFSA.substring(0, 1);
+        if (firstLetter === 'X') {
+            // NTW & NV share the X. no easy way to derive but there are only 6 so hardcoding.
+            if (fancyFSA === 'X0A' || fancyFSA === 'X0B' || fancyFSA === 'X0C') {
+                provCode = 'NU';
+            } else {
+                provCode = 'NT';
+            }
+        } else {
+            provCode = fsaToProvLookup[firstLetter] || '..';
+        }
+
+        return abbrToProvince(provCode);
+    }
+
+    /**
+     * Runs the geosearch query based on what is on screen / in store, and updates the screen and store as the query runs
+     */
+    function runQueryOnUI(): void {
+        // flag fun
+        failedService.value = false;
+        loadingResults.value = true;
+
+        // Replace bad characters with empty string because the default geocratis service
+        // returns rubbish results if any of these characters are used, so we ignore them.
+
+        const cleanedSearchVal = cleanSearchTerm(searchVal.value);
+        if (!cleanedSearchVal) {
+            filteredResults.value = [];
+            unfilteredResults.value = [];
+            loadingResults.value = false;
+            lastSearchVal.value = '';
+        } else {
+            // run new query if different search term is entered
+
+            if (cleanedSearchVal !== lastSearchVal.value) {
+                const localTime = Date.now();
+                raceTimer.value = localTime; // save the latest
+                searchOrchestrator(cleanedSearchVal, useGeosearchStore()).then(searchResult => {
+                    // ensure this server result is tied to the most recent request
+                    if (localTime === raceTimer.value) {
+                        failedService.value = searchResult.serverFailed;
+
+                        // store data for current search term
+                        lastSearchVal.value = cleanedSearchVal;
+                        unfilteredResults.value = searchResult.results;
+                        searchRegex.value = searchResult.termRegex;
+
+                        // replace old saved results
+
+                        const filteredData = filterResults(
+                            // @ts-expect-error it will not respect that it is the same interface, despite being the same interface.
+                            queryParams.value,
+                            unfilteredResults.value
+                        );
+                        filteredResults.value = filteredData;
+                        loadingResults.value = false;
+                    }
+                });
+            } else {
+                // otherwise no new search term so we only need to filter on query param values
+                const filteredData = filterResults(
+                    // @ts-expect-error it will not respect that it is the same interface, despite being the same interface.
+                    queryParams.value,
+                    unfilteredResults.value
+                );
+                filteredResults.value = filteredData;
+                loadingResults.value = false;
+            }
+        }
     }
 
     return {
-        GSservice,
-        queryParams,
-        resultsVisible,
-        searchVal,
-        searchRegex,
+        categorySort,
+        customSources,
+        failedService,
+        filterByExtent,
+        filteredResults,
+        gsLang,
         lastSearchVal,
-        searchResults,
-        savedResults,
         loadingResults,
-        failedServices,
-        getProvinces,
-        getTypes,
+        provinceList,
+        queryParams,
+        searchRegex,
+        searchVal,
+        serviceSources,
+        serviceUrl,
+        sourceList,
+        unfilteredResults,
+        abbrToProvince,
+        clearProvSourceFilters,
+        fsaToProvince,
         initService,
-        runQuery,
-        setProvince,
-        setType,
-        setSearchTerm,
-        setSearchRegex,
+        nameToProvince,
         setMapExtent,
-        cleanVal
+        setMapExtentCheckbox,
+        setProvince,
+        setSearchTerm,
+        setSource,
+        sourceKeyToName
     };
 });
+
+export type GeosearchStore = ReturnType<typeof useGeosearchStore>;

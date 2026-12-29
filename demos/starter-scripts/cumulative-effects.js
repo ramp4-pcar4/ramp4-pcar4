@@ -395,14 +395,7 @@ const enConfig = {
             },
             fileName: 'ce'
         },
-        geosearch: {
-            serviceUrls: {
-                geoNames: 'https://geogratis.gc.ca/services/geoname/@{language}/geonames.json',
-                geoLocation: 'https://geogratis.gc.ca/services/geolocation/@{language}/locate',
-                geoTypes: 'https://geogratis.gc.ca/services/geoname/@{language}/codes/concise.json',
-                geoProvince: 'https://geogratis.gc.ca/services/geoname/@{language}/codes/province.json'
-            }
-        }
+        geosearch: {}
     },
     panels: {
         open: [{ id: 'legend', pin: true }]
@@ -777,14 +770,7 @@ const frConfig = {
             },
             fileName: 'ce'
         },
-        geosearch: {
-            serviceUrls: {
-                geoNames: 'https://geogratis.gc.ca/services/geoname/@{language}/geonames.json',
-                geoLocation: 'https://geogratis.gc.ca/services/geolocation/@{language}/locate',
-                geoTypes: 'https://geogratis.gc.ca/services/geoname/@{language}/codes/concise.json',
-                geoProvince: 'https://geogratis.gc.ca/services/geoname/@{language}/codes/province.json'
-            }
-        }
+        geosearch: {}
     },
     panels: {
         open: [{ id: 'legend', pin: true }]

@@ -59,7 +59,7 @@ class LegendFixture extends LegendAPI {
                 mapnavStore.removeItem('legend');
             }
 
-            const legendStore = useLegendStore();
+            const legendStore = useLegendStore(this.$vApp.$pinia);
             legendStore.$reset();
 
             this.$iApi.panel.remove('legend');
