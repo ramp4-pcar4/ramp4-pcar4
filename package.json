@@ -103,7 +103,7 @@
         "typedoc": "^0.28.18",
         "typescript": "^6.0.3",
         "vite": "^8.3.8",
-        "vite-plugin-dts": "^4.5.4",
+        "vite-plugin-dts": "^5.1.2",
         "vite-plugin-mkcert": "^2.0.0",
         "vitepress": "v2.0.0-alpha.18",
         "vue-tsc": "^3.2.8",
