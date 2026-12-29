@@ -1,0 +1,1 @@
+import{Ly as e}from"./store-CAv1KIKS.js";import{n as t}from"./JSONSupport-BGKy_NuR.js";import{n,t as r}from"./decorators-ClrG5N8Y.js";var i=class extends t{get version(){return this.commitVersionProperties(),(this._get(`version`)||0)+1}};e([r({readOnly:!0})],i.prototype,`version`,null),i=e([n(`esri.views.layers.support.ClipArea`)],i);var a=i;export{a as t};

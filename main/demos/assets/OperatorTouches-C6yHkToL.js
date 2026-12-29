@@ -1,0 +1,1 @@
+import{r as e}from"./rolldown-runtime-BCiCTKAo.js";import{hu as t,tu as n}from"./store-TWKLRqul.js";var r=e({OperatorTouches:()=>i}),i=class extends t{getOperatorType(){return 5}execute(e,t,r,i){return n(e,t,r,8,i)}};export{i as n,r as t};

@@ -1,0 +1,1 @@
+import{n as e}from"./OperatorCrosses--Do4Mn40.js";import"./store-TWKLRqul.js";import{c as t,r as n}from"./jsonConverter-B_fx1Nr4.js";var r=new e;function i(e,t,n){return r.execute(e,t,n,null)}function a(e,r){let a=n(e);return i(a.getGeometry(),t(r),a.getSpatialReference())}export{a as crossesExecute};

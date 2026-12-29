@@ -1,0 +1,1 @@
+import{gS as e}from"./store-TWKLRqul.js";function t(e){return e&&typeof e.highlight==`function`}var n=()=>!e(`disable-feature:layer-based-scale-visibility`);export{t as n,n as t};

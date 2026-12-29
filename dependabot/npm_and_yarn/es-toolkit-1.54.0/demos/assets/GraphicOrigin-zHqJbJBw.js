@@ -1,0 +1,1 @@
+import{Ly as e}from"./store-DhUviPi-.js";import{n as t}from"./decorators-CzVLqljK.js";var n=Symbol(`getSliceableSymbol`),r=class{};r=e([t(`esri.graphic.GraphicOrigin`)],r);export{n,r as t};

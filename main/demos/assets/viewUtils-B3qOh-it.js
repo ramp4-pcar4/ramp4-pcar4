@@ -1,0 +1,1 @@
+import{l as e}from"./screenUtils-7Li_zsDZ.js";import{Op as t,Up as n,Zo as r}from"./store-TWKLRqul.js";function i(e,i,o,s,c=n()){let l=t(a,e);return l[2]=r(s,l,i,o)||0,s.renderCoordsHelper.toRenderCoords(l,i,c),c}var a=n();e(),e();export{i as t};

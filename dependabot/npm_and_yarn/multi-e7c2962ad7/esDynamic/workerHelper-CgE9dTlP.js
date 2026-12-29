@@ -1,0 +1,1 @@
+import{r as e,t}from"./InterleavedLayout-CLkgr72d.js";function n(t,n){return n.push(t.buffer),{buffer:t.buffer,layout:new e(t.layout)}}function r(e){return new t(e.layout).createView(e.buffer)}export{r as n,n as t};

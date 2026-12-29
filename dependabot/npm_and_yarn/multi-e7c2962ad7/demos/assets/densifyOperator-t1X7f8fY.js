@@ -1,0 +1,1 @@
+import{ES as e,ag as t}from"./store-CAv1KIKS.js";import{execute as n,supportsCurves as r}from"./operatorDensify-Cv8FJI0F.js";import{a as i,o as a,s as o}from"./apiConverter-B9IH43_f.js";function s(r,s,c={}){let{maxAngleInDegrees:l=0,maxDeviation:u=0,unit:d}=c,f=a(r);return d&&(s=t(s,d,f),u&&=t(u,d,f)),o(n(i(r),s,u,e(l)),f)}r();export{s as densifyExecute};

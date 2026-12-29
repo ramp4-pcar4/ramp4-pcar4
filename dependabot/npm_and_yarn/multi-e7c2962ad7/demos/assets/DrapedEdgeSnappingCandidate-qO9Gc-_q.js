@@ -1,0 +1,1 @@
+import{a as e}from"./constraints-ihTR3zqd.js";import{n as t}from"./EdgeSnappingCandidate-B5_L3Ksh.js";import{fa as n}from"./store-CAv1KIKS.js";var r=class extends t{constructor(t){super({...t,isDraped:!0,constraint:new e(t.edgeStart,t.edgeEnd,t.getGroundElevation)})}get hints(){return[new n(1,this.constraint.start,this.constraint.end,this.isDraped,this.domain)]}};export{r as t};

@@ -1,0 +1,1 @@
+import{Yp as e,Zp as t,dp as n}from"./store-CAv1KIKS.js";function r({normalTexture:e,metallicRoughnessTexture:r,metallicFactor:i,roughnessFactor:a,emissiveTexture:o,emissiveFactor:s,occlusionTexture:c}){return e==null&&r==null&&o==null&&(s==null||n(s,t))&&c==null&&(a==null||a===1)&&(i==null||i===1)}var i=e(1,1,.5),a=e(0,.6,.2),o=e(0,1,.2);export{r as i,i as n,o as r,a as t};

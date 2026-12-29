@@ -1,0 +1,1 @@
+import"./VertexColor.glsl-DczVydmt.js";import"./Texture2DPassUniform-9Wk2XGUX.js";import"./NoParameters-DkFljfyr.js";import"./doublePrecisionUtils-BNRylcPr.js";export{n as ImageMaterialPassParameters,r as build}from"./editingTools-C2VAc6Y5.js";

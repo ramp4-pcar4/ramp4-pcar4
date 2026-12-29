@@ -1,0 +1,1 @@
+import{Ry as e,lx as t,ux as n}from"./store-TWKLRqul.js";import{n as r}from"./decorators-CYXLJtCj.js";import{t as i}from"./SnappingOptions-BLPqqkv4.js";var a,o=a=class extends i{constructor(e){super(e)}static from(e){return n(t(i,e)?a:i,e)}};o=a=e([r(`esri.views.interactive.snapping.SnappingOptions`)],o);export{o as t};

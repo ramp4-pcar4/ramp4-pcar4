@@ -1,0 +1,1 @@
+import{Ku as e}from"./store-TWKLRqul.js";var t=new e;function n(e,n,r){return t.execute(e,n,r,null)}function r(){return t.supportsCurves()}export{n,r as t};

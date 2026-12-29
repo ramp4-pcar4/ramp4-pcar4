@@ -1,0 +1,1 @@
+import{Ry as e}from"./store-TWKLRqul.js";import{c as t,n,t as r}from"./decorators-CYXLJtCj.js";var i=class extends t{constructor(e){super(e),this.enabled=!1}};e([r({type:Boolean,nonNullable:!0})],i.prototype,`enabled`,void 0),i=e([n(`esri.views.interactive.options.LabelOptions`)],i);export{i as t};

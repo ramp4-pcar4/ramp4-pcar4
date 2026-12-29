@@ -1,0 +1,1 @@
+import{l as e}from"./screenUtils-CqWZLH-Q.js";import{Dp as t,Hp as n,Xo as r}from"./store-CAv1KIKS.js";function i(e,i,o,s,c=n()){let l=t(a,e);return l[2]=r(s,l,i,o)||0,s.renderCoordsHelper.toRenderCoords(l,i,c),c}var a=n();e(),e();export{i as t};

@@ -1,0 +1,1 @@
+{"version":3,"file":"workers-Z5ZxQCBL.js","names":["e","b"],"sources":["../../node_modules/@arcgis/core/core/workers.js"],"sourcesContent":["/* COPYRIGHT Esri - https://js.arcgis.com/5.2/LICENSE.txt */\nimport{open as e}from\"./workers/workers.js\";const t=e;export{t as open};\n"],"ignoreList":[0],"mappings":";;AAC4C,IAAM,IAAEA"}

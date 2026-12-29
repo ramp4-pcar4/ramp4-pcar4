@@ -1,0 +1,1 @@
+import{execute as e,supportsCurves as t}from"./operatorLabelPoint-BdBtVGww.js";import{a as n,n as r,o as i}from"./apiConverter-y_IUt10X.js";import"./store-DhUviPi-.js";function a(t){return r(e(n(t)),i(t))}t();export{a as labelPointExecute};

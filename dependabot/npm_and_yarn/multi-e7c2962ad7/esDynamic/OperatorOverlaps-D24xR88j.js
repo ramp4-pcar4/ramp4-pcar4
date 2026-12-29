@@ -1,0 +1,1 @@
+import{r as e}from"./rolldown-runtime-DsPmjQRF.js";import{B as t,et as n}from"./UnitFactory-B0XImMri.js";var r=e({OperatorOverlaps:()=>i}),i=class extends n{getOperatorType(){return 9}execute(e,n,r,i){return t(e,n,r,32,i)}};export{i as n,r as t};

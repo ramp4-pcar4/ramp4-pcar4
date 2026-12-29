@@ -1,0 +1,1 @@
+import{Ly as e,cx as t,lx as n}from"./store-CAv1KIKS.js";import{n as r}from"./decorators-ClrG5N8Y.js";import{t as i}from"./LabelOptions-LgWQzTmK.js";var a,o=a=class extends i{constructor(e){super(e)}static from(e){return n(t(i,e)?a:i,e)}};o=a=e([r(`esri.views.interactive.sketch.SketchLabelOptions`)],o);export{o as t};

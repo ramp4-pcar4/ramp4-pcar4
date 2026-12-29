@@ -1,0 +1,563 @@
+<!doctype html>
+<!--[if lt IE 9]><html class="no-js lt-ie9" lang="en" dir="ltr"><![endif]-->
+<!--[if gt IE 8]><!-->
+<html class="no-js" dir="ltr" lang="en">
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+        <!-- Web Experience Toolkit (WET) / Boîte à outils de l'expérience Web (BOEW) wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licence-fr.html -->
+        <title>Wet Template</title>
+        <meta content="width=device-width,initial-scale=1" name="viewport" />
+        <!-- Meta data -->
+        <meta
+            content="Web Experience Toolkit (WET) includes reusable components for building and maintaining innovative Web sites that are accessible, usable, and interoperable. These reusable components are open source software and free for use by departments and external Web communities"
+            name="description"
+        />
+        <!-- Meta data-->
+
+        <!-- the host page must load Vue since RAMP doesn't bundle it -->
+        <script src="https://unpkg.com/vue@3.1.5/dist/vue.global.prod.js"></script>
+
+        <!-- Load closure template scripts -->
+        <script
+            id="CDTSsoyutils"
+            src="https://ssl-templates.services.gc.ca/app/cls/WET/gcweb/v4_0_32/cdts/compiled/soyutils.js"
+            type="text/javascript"
+        ></script>
+        <script
+            id="CDTSwet"
+            src="https://ssl-templates.services.gc.ca/app/cls/WET/gcweb/v4_0_32/cdts/compiled/wet-en.js"
+            type="text/javascript"
+        ></script>
+        <script
+            src="https://code.jquery.com/jquery-2.0.3.min.js"
+            integrity="sha384-5BJxsRUsHmz1Kk/hmquvrNXoqth2fWO8TW4G5MbuwrD7g7eyanb4SJ9KV+VGChAT"
+            crossorigin="anonymous"
+        ></script>
+
+        <noscript>
+            <!-- Write closure fall-back static file -->
+            <!-- /ROOT/etc/designs/canada/cdts/gcweb/latest/cdts/static/refTop.html -->
+            <!--[if gte IE 9 | !IE]><!-->
+            <link
+                href="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v4_0_32/assets/favicon.ico"
+                rel="icon"
+                type="image/x-icon"
+            />
+            <link
+                href="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v4_0_32/css/theme.min.css"
+                rel="stylesheet"
+            />
+            <link
+                href="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v4_0_32/cdts/cdtsfixes.css"
+                rel="stylesheet"
+            />
+            <!--<![endif]-->
+            <!--[if lt IE 9]>
+                <link
+                    href="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v4_0_32/assets/favicon.ico"
+                    rel="shortcut icon"
+                />
+                <link
+                    rel="stylesheet"
+                    href="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v4_0_32/css/ie8-theme.min.css"
+                />
+            <![endif]-->
+            <!--[if lte IE 9]> <![endif]-->
+            <link
+                href="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v4_0_32/css/noscript.min.css"
+                rel="stylesheet"
+            />
+        </noscript>
+
+        <!-- Write closure template -->
+        <script id="CDTSRefTopScript" type="text/javascript">
+            document.write(
+                wet.builder.refTop({
+                    cdnEnv: 'prod'
+                })
+            );
+        </script>
+      <script type="module" crossorigin src="./assets/preload-helper-DIbePYYx.js"></script>
+      <script type="module" crossorigin src="./assets/rolldown-runtime-BCiCTKAo.js"></script>
+      <script type="module" crossorigin src="./assets/store-DhUviPi-.js"></script>
+      <script type="module" crossorigin src="./assets/scheduling-B759mxhS.js"></script>
+      <script type="module" crossorigin src="./assets/decorators-CzVLqljK.js"></script>
+      <script type="module" crossorigin src="./assets/reactiveUtils-COMAXQVg.js"></script>
+      <script type="module" crossorigin src="./assets/JSONSupport-C4PdVuxJ.js"></script>
+      <script type="module" crossorigin src="./assets/SpatialReference-BugaJm7O.js"></script>
+      <script type="module" crossorigin src="./assets/Point-BMGHv5d8.js"></script>
+      <script type="module" crossorigin src="./assets/Extent-BMQYrucW.js"></script>
+      <script type="module" crossorigin src="./assets/centroid-rlyXy8XJ.js"></script>
+      <script type="module" crossorigin src="./assets/aaBoundingRect-DbbWWXZV.js"></script>
+      <script type="module" crossorigin src="./assets/ellipticArc7Utils-CBAyxO6U.js"></script>
+      <script type="module" crossorigin src="./assets/curveExtent-DQd7h4qH.js"></script>
+      <script type="module" crossorigin src="./assets/boundsUtils-DOS524SQ.js"></script>
+      <script type="module" crossorigin src="./assets/zmUtils-KU7e97ru.js"></script>
+      <script type="module" crossorigin src="./assets/Polygon-CNm4pn2O.js"></script>
+      <script type="module" crossorigin src="./assets/Multipoint-C2wyNPmG.js"></script>
+      <script type="module" crossorigin src="./assets/Polyline-hqd_8Mkw.js"></script>
+      <script type="module" crossorigin src="./assets/jsonUtils-B9npG27e.js"></script>
+      <script type="module" crossorigin src="./assets/Clonable-yU5joLb2.js"></script>
+      <script type="module" crossorigin src="./assets/Evented-sfU5G89C.js"></script>
+      <script type="module" crossorigin src="./assets/Collection-BJDpMO_A.js"></script>
+      <script type="module" crossorigin src="./assets/fieldUtils-wjikluqr.js"></script>
+      <script type="module" crossorigin src="./assets/Identifiable-jA7M17J6.js"></script>
+      <script type="module" crossorigin src="./assets/getPopupProvider-DSo9xV_M.js"></script>
+      <script type="module" crossorigin src="./assets/typeUtils-35rfr0P4.js"></script>
+      <script type="module" crossorigin src="./assets/screenUtils-DSvxqjBD.js"></script>
+      <script type="module" crossorigin src="./assets/SimpleMarkerSymbol-BciMT4Te.js"></script>
+      <script type="module" crossorigin src="./assets/collectionUtils-BgoPSmez.js"></script>
+      <script type="module" crossorigin src="./assets/Promise-_uV0tos9.js"></script>
+      <script type="module" crossorigin src="./assets/Loadable-Ce3-m2og.js"></script>
+      <script type="module" crossorigin src="./assets/Portal-DYnBAqOg.js"></script>
+      <script type="module" crossorigin src="./assets/aaBoundingBox-q-cR17PM.js"></script>
+      <script type="module" crossorigin src="./assets/symbolLayerUtils3D-DoXpaYxJ.js"></script>
+      <script type="module" crossorigin src="./assets/TextSymbol-uwxiMQVM.js"></script>
+      <script type="module" crossorigin src="./assets/PictureMarkerSymbol-BZug30n7.js"></script>
+      <script type="module" crossorigin src="./assets/typeUtils-CCzInUwT.js"></script>
+      <script type="module" crossorigin src="./assets/Graphic-HHmTR1Ea.js"></script>
+      <script type="module" crossorigin src="./assets/FlatGeometry-Bmjnk0zI.js"></script>
+      <script type="module" crossorigin src="./assets/jsonConverter-DoHO_Kyf.js"></script>
+      <script type="module" crossorigin src="./assets/apiConverter-y_IUt10X.js"></script>
+      <script type="module" crossorigin src="./assets/differenceOperator-C4iSVERk.js"></script>
+      <script type="module" crossorigin src="./assets/intersectsOperator-yXS3yt0N.js"></script>
+      <script type="module" crossorigin src="./assets/lengthOperator-BJcn-za9.js"></script>
+      <script type="module" crossorigin src="./assets/TimeExtent-CgOcczAn.js"></script>
+      <script type="module" crossorigin src="./assets/Layer-BmvJ3VZq.js"></script>
+      <script type="module" crossorigin src="./assets/layerUtils-DX4QzVWt.js"></script>
+      <script type="module" crossorigin src="./assets/defaults-MHAZwHOv.js"></script>
+      <script type="module" crossorigin src="./assets/jsonUtils-DXhVTycC.js"></script>
+      <script type="module" crossorigin src="./assets/UpdatingHandles-9xQHGmda.js"></script>
+      <script type="module" crossorigin src="./assets/spatialReferenceEllipsoidUtils-PxxUzqn7.js"></script>
+      <script type="module" crossorigin src="./assets/GeographicTransformation-BPm84TkV.js"></script>
+      <script type="module" crossorigin src="./assets/projectionUtils-RshbGylK.js"></script>
+      <script type="module" crossorigin src="./assets/GraphicsCollection-BMMQ-pU1.js"></script>
+      <script type="module" crossorigin src="./assets/utils-DI_Q3ez7.js"></script>
+      <script type="module" crossorigin src="./assets/parser-CCmFvg8C.js"></script>
+      <script type="module" crossorigin src="./assets/jsonUtils-Dw35mhJl.js"></script>
+      <script type="module" crossorigin src="./assets/BlendLayer-DT4aaMKZ.js"></script>
+      <script type="module" crossorigin src="./assets/ScaleRangeLayer-DoV8vp7U.js"></script>
+      <script type="module" crossorigin src="./assets/ElevationInfo-lDSETwCx.js"></script>
+      <script type="module" crossorigin src="./assets/GraphicsLayer-DcfhBcCT.js"></script>
+      <script type="module" crossorigin src="./assets/editableLayers-B5XVzDJm.js"></script>
+      <script type="module" crossorigin src="./assets/layerUtils-DI1AKKPQ.js"></script>
+      <script type="module" crossorigin src="./assets/PropertiesPool-Boh4sSwP.js"></script>
+      <script type="module" crossorigin src="./assets/InputManager-BMRLYFHp.js"></script>
+      <script type="module" crossorigin src="./assets/keybindings-CFQHd-p_.js"></script>
+      <script type="module" crossorigin src="./assets/LabelOptions-BYJnAGPm.js"></script>
+      <script type="module" crossorigin src="./assets/TooltipOptions-BXBkfatX.js"></script>
+      <script type="module" crossorigin src="./assets/Units-tAcEIkPH.js"></script>
+      <script type="module" crossorigin src="./assets/InteractiveToolOptions-DGuBk0Ud.js"></script>
+      <script type="module" crossorigin src="./assets/SketchLabelOptions-CqUe1u--.js"></script>
+      <script type="module" crossorigin src="./assets/asyncUtils-CvGQzouC.js"></script>
+      <script type="module" crossorigin src="./assets/Settings-B0PN5hn7.js"></script>
+      <script type="module" crossorigin src="./assets/MultiOriginJSONSupport-BdNBVKfw.js"></script>
+      <script type="module" crossorigin src="./assets/SnappingOptions-CIev_BlO.js"></script>
+      <script type="module" crossorigin src="./assets/SnappingOptions-BjW5FM4i.js"></script>
+      <script type="module" crossorigin src="./assets/Field-Cdak6Ixr.js"></script>
+      <script type="module" crossorigin src="./assets/typeUtils-CAVYz4Sy.js"></script>
+      <script type="module" crossorigin src="./assets/QuantizationParameters-DR1toFQV.js"></script>
+      <script type="module" crossorigin src="./assets/StatisticDefinition-BdO2hSZp.js"></script>
+      <script type="module" crossorigin src="./assets/Query-BBpmsSHV.js"></script>
+      <script type="module" crossorigin src="./assets/snappingUtils-B_g0jSjW.js"></script>
+      <script type="module" crossorigin src="./assets/geodesicUtils-BmPyKqKg.js"></script>
+      <script type="module" crossorigin src="./assets/plane-Bq5cwk6t.js"></script>
+      <script type="module" crossorigin src="./assets/sphere-BL0hpipq.js"></script>
+      <script type="module" crossorigin src="./assets/closestPointOnCurve-CAs20Y2h.js"></script>
+      <script type="module" crossorigin src="./assets/constraints-E5v6vzxs.js"></script>
+      <script type="module" crossorigin src="./assets/EdgeSnappingCandidate-CANnorkW.js"></script>
+      <script type="module" crossorigin src="./assets/DrapedEdgeSnappingCandidate-j-6xJB7V.js"></script>
+      <script type="module" crossorigin src="./assets/IntersectionSnappingCandidate-BgH2N4Kk.js"></script>
+      <script type="module" crossorigin src="./assets/LineSnappingCandidate-Dsm8QUd9.js"></script>
+      <script type="module" crossorigin src="./assets/RightAngleTriangleSnappingCandidate-C3Q1BEae.js"></script>
+      <script type="module" crossorigin src="./assets/viewUtils-zOkQjsuV.js"></script>
+      <script type="module" crossorigin src="./assets/viewUtils-CPgOpwmX.js"></script>
+      <script type="module" crossorigin src="./assets/VertexSnappingCandidate-CnpcsC-k.js"></script>
+      <script type="module" crossorigin src="./assets/mapCollectionUtils-BXzFnRe0.js"></script>
+      <script type="module" crossorigin src="./assets/intl-BEwJEKd5.js"></script>
+      <script type="module" crossorigin src="./assets/workers-Dx9kEjpt.js"></script>
+      <script type="module" crossorigin src="./assets/workers-C-6sCRs0.js"></script>
+      <script type="module" crossorigin src="./assets/WorkerHandle-4K8JfZqB.js"></script>
+      <script type="module" crossorigin src="./assets/GeometryWorkerHandle-BOFlVm2G.js"></script>
+      <script type="module" crossorigin src="./assets/hitTestSelectUtils-QRi-KdzA.js"></script>
+      <script type="module" crossorigin src="./assets/screenUtils-CKJr8WN-.js"></script>
+      <script type="module" crossorigin src="./assets/SketchViewModel-DARkv_HV.js"></script>
+      <script type="module" crossorigin src="./assets/controllers-Cqu5fTYW.js"></script>
+      <script type="module" crossorigin src="./assets/useT9n-C5edv7vs.js"></script>
+      <script type="module" crossorigin src="./assets/calcite-loader-B0n8uCbI.js"></script>
+      <script type="module" crossorigin src="./assets/calcite-icon-DHMuht21.js"></script>
+      <script type="module" crossorigin src="./assets/useFocusable-DpnXcCPN.js"></script>
+      <script type="module" crossorigin src="./assets/useInteractive-iAjOoXhD.js"></script>
+      <script type="module" crossorigin src="./assets/useFormTrigger-DX8cPhYs.js"></script>
+      <script type="module" crossorigin src="./assets/calcite-action-BVHzvQ5P.js"></script>
+      <script type="module" crossorigin src="./assets/manager-CJMnTULk.js"></script>
+      <script type="module" crossorigin src="./assets/useFocusTrap-BNK0-4y_.js"></script>
+      <script type="module" crossorigin src="./assets/calcite-popover-sVTojRpk.js"></script>
+      <script type="module" crossorigin src="./assets/calcite-action-menu-D0M2lOwW.js"></script>
+      <script type="module" crossorigin src="./assets/calcite-action-group-FO7JPMhH.js"></script>
+      <script type="module" crossorigin src="./assets/useCancelable-BvSsXZdF.js"></script>
+      <script type="module" crossorigin src="./assets/calcite-action-bar-LadvbIPO.js"></script>
+      <script type="module" crossorigin src="./assets/calcite-scrim-CajIhHp5.js"></script>
+      <script type="module" crossorigin src="./assets/calcite-panel-DK7wjozY.js"></script>
+      <script type="module" crossorigin src="./assets/calcite-dropdown-D96sKPVf.js"></script>
+      <script type="module" crossorigin src="./assets/calcite-dropdown-item-B3xo_4L-.js"></script>
+      <script type="module" crossorigin src="./assets/sortable-167WstuE.js"></script>
+      <script type="module" crossorigin src="./assets/useLabel-DJ1zA6eW.js"></script>
+      <script type="module" crossorigin src="./assets/useForm-CuMoGbTs.js"></script>
+      <script type="module" crossorigin src="./assets/calcite-switch-CGVPKmzM.js"></script>
+      <script type="module" crossorigin src="./assets/calcite-block-CT-rOUfp.js"></script>
+      <script type="module" crossorigin src="./assets/calcite-label-Dl1_aGjF.js"></script>
+      <script type="module" crossorigin src="./assets/calcite-tooltip-BQfLH_P0.js"></script>
+      <script type="module" crossorigin src="./assets/calcite-input-message-BVbQpHVp.js"></script>
+      <script type="module" crossorigin src="./assets/widget-C-WQ4cEQ.js"></script>
+      <script type="module" crossorigin src="./assets/Widget-b4VONKXC.js"></script>
+      <script type="module" crossorigin src="./assets/VisibleElements-BvbkDC4S.js"></script>
+      <script type="module" crossorigin src="./assets/ClipArea-DPz94Zvh.js"></script>
+      <script type="module" crossorigin src="./assets/ClipRect-DBRxFdS-.js"></script>
+      <script type="module" crossorigin src="./assets/colorRamps-CV0YloD2.js"></script>
+      <script type="module" crossorigin src="./assets/ColorStop-wjPkVFXo.js"></script>
+      <script type="module" crossorigin src="./assets/visualVariableUtils-C8ju0IAe.js"></script>
+      <script type="module" crossorigin src="./assets/commonProperties-CRX1DAUH.js"></script>
+      <script type="module" crossorigin src="./assets/SimpleRenderer-BVOxXY7b.js"></script>
+      <script type="module" crossorigin src="./assets/diffUtils-BnXIdo7t.js"></script>
+      <script type="module" crossorigin src="./assets/RendererLegendOptions-Cz2CJaSu.js"></script>
+      <script type="module" crossorigin src="./assets/styleUtils-COWKB42W.js"></script>
+      <script type="module" crossorigin src="./assets/UniqueValueRenderer-iFU0KRKK.js"></script>
+      <script type="module" crossorigin src="./assets/AttachmentQuery-BZEGmQNY.js"></script>
+      <script type="module" crossorigin src="./assets/NormalizationBinParametersMixin-DWRhTnv2.js"></script>
+      <script type="module" crossorigin src="./assets/RelationshipQuery-BEsDLRTX.js"></script>
+      <script type="module" crossorigin src="./assets/featureLayerUtils-tbFJP3-4.js"></script>
+      <script type="module" crossorigin src="./assets/graphicOriginUtils-CFsetLVU.js"></script>
+      <script type="module" crossorigin src="./assets/basemapDefinitions-BoL0zMuC.js"></script>
+      <script type="module" crossorigin src="./assets/basemapUtils-BLN4LITI.js"></script>
+      <script type="module" crossorigin src="./assets/utils-DIQ-V0YC.js"></script>
+      <script type="module" crossorigin src="./assets/featureUtils-BI1AsW58.js"></script>
+      <script type="module" crossorigin src="./assets/normalizeUtilsCommon-B3iZOm5U.js"></script>
+      <script type="module" crossorigin src="./assets/normalizeUtils-DK1wSLdV.js"></script>
+      <script type="module" crossorigin src="./assets/drapedUtils-DQFtihT9.js"></script>
+      <script type="module" crossorigin src="./assets/highlightUtils-DyYdCenk.js"></script>
+      <script type="module" crossorigin src="./assets/selectionUtils-Gwowext3.js"></script>
+      <script type="module" crossorigin src="./assets/esri-DUb34uU9.js"></script>
+      <script type="module" crossorigin src="./assets/main-BOvPjnTD.js"></script>
+      <script type="module" crossorigin src="./assets/teleport-wet-xQMK8_YN.js"></script>
+      <link rel="stylesheet" crossorigin href="./assets/store-CPClLrz-.css">
+      <link rel="stylesheet" crossorigin href="./assets/esri-DISsh4Ik.css">
+      <link rel="stylesheet" crossorigin href="./assets/main-BOttSuUu.css">
+    </head>
+    <body typeof="WebPage" vocab="http://schema.org/">
+        <div id="def-top">
+            <!-- Write closure fall-back static file -->
+            <!-- /ROOT/etc/designs/canada/cdts/gcweb/latest/cdts/static/top-en.html -->
+            <ul id="wb-tphp">
+                <li class="wb-slc">
+                    <a class="wb-sl" href="#wb-cont">Skip to main content</a>
+                </li>
+                <li class="wb-slc visible-sm visible-md visible-lg">
+                    <a class="wb-sl" href="#wb-info">Skip to "About this site"</a>
+                </li>
+            </ul>
+            <header role="banner">
+                <div class="container" id="wb-bnr">
+                    <section class="visible-md visible-lg text-right" id="wb-lng">
+                        <h2 class="wb-inv">Language selection</h2>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <ul class="list-inline margin-bottom-none">
+                                    <li>
+                                        <a href="javascript:;" lang="fr">Français</a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </section>
+                    <div class="row">
+                        <div class="brand col-xs-8 col-sm-9 col-md-6">
+                            <a href="https://www.canada.ca/en.html">
+                                <img
+                                    data="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v4_0_32/assets/sig-blk-en.svg"
+                                    tabindex="-1"
+                                    type="image/svg+xml"
+                                />
+                                <span class="wb-inv"> Government of Canada</span>
+                            </a>
+                        </div>
+                        <section class="wb-mb-links col-xs-4 col-sm-3 visible-sm visible-xs" id="wb-glb-mn">
+                            <h2>Search and menus</h2>
+                            <ul class="list-inline text-right chvrn">
+                                <li>
+                                    <a
+                                        aria-controls="mb-pnl"
+                                        class="overlay-lnk"
+                                        href="#mb-pnl"
+                                        role="button"
+                                        title="Search and menus"
+                                        ><span class="glyphicon glyphicon-search"
+                                            ><span class="glyphicon glyphicon-th-list"
+                                                ><span class="wb-inv">Search and menus</span></span
+                                            ></span
+                                        ></a
+                                    >
+                                </li>
+                            </ul>
+                            <div id="mb-pnl"></div>
+                        </section>
+                        <section class="col-xs-6 text-right visible-md visible-lg" id="wb-srch">
+                            <h2>Search</h2>
+                            <form
+                                action="https://www.canada.ca/en/sr.html#wb-land"
+                                class="form-inline"
+                                method="get"
+                                name="cse-search-box"
+                                role="search"
+                            >
+                                <div class="form-group">
+                                    <label class="wb-inv" for="wb-srch-q">Search website</label>
+                                    <input name="cdn" type="hidden" value="canada" />
+                                    <input name="st" type="hidden" value="s" />
+                                    <input name="num" type="hidden" value="10" />
+                                    <input name="langs" type="hidden" value="en" />
+                                    <input name="st1rt" type="hidden" value="1" />
+                                    <input name="s5bm3ts21rch" type="hidden" value="x" />
+                                    <input
+                                        class="wb-srch-q form-control"
+                                        id="wb-srch-q"
+                                        list="wb-srch-q-ac"
+                                        maxlength="150"
+                                        name="q"
+                                        placeholder="Search Canada.ca"
+                                        size="27"
+                                        type="search"
+                                        value=""
+                                    />
+                                    <input name="_charset_" type="hidden" value="UTF-8" />
+                                    <datalist id="wb-srch-q-ac">
+                                        <!--[if lte IE 9]><select><![endif]-->
+                                        <!--[if lte IE 9]></select><![endif]-->
+                                    </datalist>
+                                </div>
+                                <div class="form-group submit">
+                                    <button
+                                        class="btn btn-primary btn-small"
+                                        id="wb-srch-sub"
+                                        name="wb-srch-sub"
+                                        type="submit"
+                                    >
+                                        <span class="glyphicon-search glyphicon"></span
+                                        ><span class="wb-inv">Search</span>
+                                    </button>
+                                </div>
+                            </form>
+                        </section>
+                    </div>
+                </div>
+                <nav class="wb-menu visible-md visible-lg" id="wb-sm" role="navigation" typeof="SiteNavigationElement">
+                    <div class="container nvbar">
+                        <h2>Topics menu</h2>
+                        <div class="row">
+                            <ul class="list-inline menu">
+                                <li>
+                                    <a href="https://www.esdc.gc.ca/en/jobs/index.page">Jobs</a>
+                                </li>
+                                <li>
+                                    <a href="https://www.cic.gc.ca/english/index.asp">Immigration</a>
+                                </li>
+                                <li>
+                                    <a href="https://travel.gc.ca/">Travel</a>
+                                </li>
+                                <li>
+                                    <a href="https://www.canada.ca/en/services/business.html">Business</a>
+                                </li>
+                                <li>
+                                    <a href="https://www.canada.ca/en/services/benefits.html">Benefits</a>
+                                </li>
+                                <li>
+                                    <a href="https://healthycanadians.gc.ca/index-eng.php">Health</a>
+                                </li>
+                                <li>
+                                    <a href="https://www.canada.ca/en/services/taxes.html">Taxes</a>
+                                </li>
+                                <li>
+                                    <a href="https://www.canada.ca/en/services.html">More services</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </nav>
+                <nav id="wb-bc" property="breadcrumb" role="navigation">
+                    <h2>You are here:</h2>
+                    <div class="container">
+                        <div class="row">
+                            <ol class="breadcrumb">
+                                <li>
+                                    <a href="https://www.canada.ca/en.html">Home</a>
+                                </li>
+                            </ol>
+                        </div>
+                    </div>
+                </nav>
+            </header>
+        </div>
+        <!-- Write closure template -->
+        <script id="CDTSTopScript" type="text/javascript">
+            var defTop = document.getElementById('def-top');
+            defTop.outerHTML = wet.builder.top({
+                cdnEnv: 'prod',
+                lngLinks: [
+                    {
+                        lang: 'fr',
+                        href: '#',
+                        text: 'Français'
+                    }
+                ],
+                search: true
+            });
+        </script>
+        <main class="container" property="mainContentOfPage" role="main">
+            <div id="IE"></div>
+            <div style="display: flex">
+                <div class="ramp-styles" id="legend" style="height: 70vh; width: 30%"></div>
+                <div id="app" style="height: 70vh; width: 70%"></div>
+            </div>
+            <div class="ramp-styles" id="grid" style="height: 70vh"></div>
+            <span id="ramp-version"></span>
+
+            <div id="def-preFooter">
+                <!-- Write closure fall-back static file -->
+                <!-- /ROOT/etc/designs/canada/cdts/gcweb/latest/cdts/static/preFooter-en.html -->
+                <div class="row pagedetails">
+                    <div class="col-sm-6 col-lg-4 mrgn-tp-sm">
+                        <a class="btn btn-default btn-block" href="https://www.canada.ca/en/report-problem.html"
+                            >Report a problem or mistake on this page</a
+                        >
+                    </div>
+                    <div class="datemod col-xs-12 mrgn-tp-lg">
+                        <dl id="wb-dtmd"></dl>
+                    </div>
+                </div>
+            </div>
+            <script>
+                $(function () {
+                    var iframeBody = $('#if-content').contents().find('body');
+                    var styleTag = iframeBody.append($('#app'));
+                });
+            </script>
+            <!-- Write closure template -->
+            <script id="CDTSPreFooterScript" type="text/javascript">
+                var defPreFooter = document.getElementById('def-preFooter');
+                defPreFooter.outerHTML = wet.builder.preFooter({
+                    cdnEnv: 'prod'
+                });
+            </script>
+
+        </main>
+
+        <div id="def-footer">
+            <!-- Write closure fall-back static file -->
+            <!-- /ROOT/etc/designs/canada/cdts/gcweb/latest/cdts/static/footer-en.html -->
+            <aside class="gc-nttvs container">
+                <h2>Government of Canada activities and initiatives</h2>
+                <div class="wb-eqht row" id="gcwb_prts">
+                    <p class="mrgn-lft-md">
+                        <a href="https://www.canada.ca/activities.html"
+                            >Access Government of Canada activities and initiatives</a
+                        >
+                    </p>
+                </div>
+            </aside>
+            <footer id="wb-info" role="contentinfo">
+                <nav class="container wb-navcurr" role="navigation">
+                    <h2 class="wb-inv">About government</h2>
+                    <ul class="list-unstyled colcount-sm-2 colcount-md-3">
+                        <li>
+                            <a href="https://www.canada.ca/en/contact.html">Contact us</a>
+                        </li>
+                        <li>
+                            <a href="https://www.canada.ca/en/government/dept.html">Departments and agencies</a>
+                        </li>
+                        <li>
+                            <a href="https://www.canada.ca/en/government/publicservice.html"
+                                >Public service and military</a
+                            >
+                        </li>
+                        <li>
+                            <a href="https://www.servicecanada.gc.ca/gcnews">News</a>
+                        </li>
+                        <li>
+                            <a href="https://www.canada.ca/en/government/system/laws.html"
+                                >Treaties, laws and regulations</a
+                            >
+                        </li>
+                        <li>
+                            <a href="https://www.canada.ca/en/transparency/reporting.html">Government-wide reporting</a>
+                        </li>
+                        <li>
+                            <a href="https://pm.gc.ca/eng">Prime Minister</a>
+                        </li>
+                        <li>
+                            <a href="https://www.canada.ca/en/government/system.html">How government works</a>
+                        </li>
+                        <li>
+                            <a href="https://open.canada.ca/en/">Open government</a>
+                        </li>
+                    </ul>
+                </nav>
+                <div class="brand">
+                    <div class="container">
+                        <div class="row">
+                            <nav class="col-md-10 ftr-urlt-lnk">
+                                <h2 class="wb-inv">About this site</h2>
+                                <ul>
+                                    <li>
+                                        <a href="https://www.canada.ca/en/social.html">Social media</a>
+                                    </li>
+                                    <li>
+                                        <a href="https://www.canada.ca/en/mobile.html">Mobile applications</a>
+                                    </li>
+                                    <li>
+                                        <a href="https://www1.canada.ca/en/newsite.html">About Canada.ca</a>
+                                    </li>
+                                    <li>
+                                        <a href="https://www.canada.ca/en/transparency/terms.html"
+                                            >Terms and conditions</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a href="https://www.canada.ca/en/transparency/privacy.html">Privacy</a>
+                                    </li>
+                                </ul>
+                            </nav>
+                            <div class="col-xs-6 visible-sm visible-xs tofpg">
+                                <a href="#wb-cont">Top of Page <span class="glyphicon glyphicon-chevron-up"></span></a>
+                            </div>
+                            <div class="col-xs-6 col-md-2 text-right">
+                                <img
+                                    aria-label="Symbol of the Government of Canada"
+                                    data="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v4_0_32/assets/wmms-blk.svg"
+                                    role="img"
+                                    tabindex="-1"
+                                    type="image/svg+xml"
+                                />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+        </div>
+
+        <!-- Write closure template -->
+        <script id="CDTSDefFooterScript" type="text/javascript">
+            var defFooter = document.getElementById('def-footer');
+            defFooter.outerHTML = wet.builder.footer({
+                cdnEnv: 'prod'
+            });
+        </script>
+        <!-- Write closure template -->
+        <script id="CDTSRefFooterScript" type="text/javascript">
+            document.write(
+                wet.builder.refFooter({
+                    cdnEnv: 'prod'
+                })
+            );
+        </script>
+    </body>
+</html>

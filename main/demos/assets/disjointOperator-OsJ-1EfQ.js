@@ -1,0 +1,1 @@
+import{Pu as e}from"./store-TWKLRqul.js";import{c as t,r as n}from"./jsonConverter-B_fx1Nr4.js";var r=new e;function i(e,t,n){return r.execute(e,t,n)}function a(e,r){let a=n(e);return i(a.getGeometry(),t(r),a.getSpatialReference())}export{a as disjointExecute};

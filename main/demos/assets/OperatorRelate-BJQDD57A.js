@@ -1,0 +1,1 @@
+import{Bl as e,Du as t,kl as n,ku as r}from"./store-TWKLRqul.js";var i=class{supportsCurves(){return!0}getOperatorType(){return 1}execute(e,n,r,i,a){return t(e,n,r,i,a)}isValidDE9IM(e){return r(e)===0}accelerateGeometry(e,t,r){return n(e,t,r)}canAccelerateGeometry(t){return e(t)}};export{i as OperatorRelate};

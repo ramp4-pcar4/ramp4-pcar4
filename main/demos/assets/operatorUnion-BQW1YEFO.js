@@ -1,0 +1,1 @@
+import{Hu as e,ad as t}from"./store-TWKLRqul.js";var n=new e;function r(e,r){return n.executeMany(new t(e),r,null).next()}export{r as executeMany};

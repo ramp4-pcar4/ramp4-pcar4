@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+        <title>ramp-core</title>
+      <script type="module" crossorigin src="./assets/preload-helper-DIbePYYx.js"></script>
+      <script type="module" crossorigin src="./assets/rolldown-runtime-BCiCTKAo.js"></script>
+      <script type="module" crossorigin src="./assets/store-DhUviPi-.js"></script>
+      <script type="module" crossorigin src="./assets/scheduling-B759mxhS.js"></script>
+      <script type="module" crossorigin src="./assets/decorators-CzVLqljK.js"></script>
+      <script type="module" crossorigin src="./assets/reactiveUtils-COMAXQVg.js"></script>
+      <script type="module" crossorigin src="./assets/JSONSupport-C4PdVuxJ.js"></script>
+      <script type="module" crossorigin src="./assets/SpatialReference-BugaJm7O.js"></script>
+      <script type="module" crossorigin src="./assets/Point-BMGHv5d8.js"></script>
+      <script type="module" crossorigin src="./assets/Extent-BMQYrucW.js"></script>
+      <script type="module" crossorigin src="./assets/centroid-rlyXy8XJ.js"></script>
+      <script type="module" crossorigin src="./assets/aaBoundingRect-DbbWWXZV.js"></script>
+      <script type="module" crossorigin src="./assets/ellipticArc7Utils-CBAyxO6U.js"></script>
+      <script type="module" crossorigin src="./assets/curveExtent-DQd7h4qH.js"></script>
+      <script type="module" crossorigin src="./assets/boundsUtils-DOS524SQ.js"></script>
+      <script type="module" crossorigin src="./assets/zmUtils-KU7e97ru.js"></script>
+      <script type="module" crossorigin src="./assets/Polygon-CNm4pn2O.js"></script>
+      <script type="module" crossorigin src="./assets/Multipoint-C2wyNPmG.js"></script>
+      <script type="module" crossorigin src="./assets/Polyline-hqd_8Mkw.js"></script>
+      <script type="module" crossorigin src="./assets/jsonUtils-B9npG27e.js"></script>
+      <script type="module" crossorigin src="./assets/Clonable-yU5joLb2.js"></script>
+      <script type="module" crossorigin src="./assets/Evented-sfU5G89C.js"></script>
+      <script type="module" crossorigin src="./assets/Collection-BJDpMO_A.js"></script>
+      <script type="module" crossorigin src="./assets/fieldUtils-wjikluqr.js"></script>
+      <script type="module" crossorigin src="./assets/Identifiable-jA7M17J6.js"></script>
+      <script type="module" crossorigin src="./assets/getPopupProvider-DSo9xV_M.js"></script>
+      <script type="module" crossorigin src="./assets/typeUtils-35rfr0P4.js"></script>
+      <script type="module" crossorigin src="./assets/screenUtils-DSvxqjBD.js"></script>
+      <script type="module" crossorigin src="./assets/SimpleMarkerSymbol-BciMT4Te.js"></script>
+      <script type="module" crossorigin src="./assets/collectionUtils-BgoPSmez.js"></script>
+      <script type="module" crossorigin src="./assets/Promise-_uV0tos9.js"></script>
+      <script type="module" crossorigin src="./assets/Loadable-Ce3-m2og.js"></script>
+      <script type="module" crossorigin src="./assets/Portal-DYnBAqOg.js"></script>
+      <script type="module" crossorigin src="./assets/aaBoundingBox-q-cR17PM.js"></script>
+      <script type="module" crossorigin src="./assets/symbolLayerUtils3D-DoXpaYxJ.js"></script>
+      <script type="module" crossorigin src="./assets/TextSymbol-uwxiMQVM.js"></script>
+      <script type="module" crossorigin src="./assets/PictureMarkerSymbol-BZug30n7.js"></script>
+      <script type="module" crossorigin src="./assets/typeUtils-CCzInUwT.js"></script>
+      <script type="module" crossorigin src="./assets/Graphic-HHmTR1Ea.js"></script>
+      <script type="module" crossorigin src="./assets/FlatGeometry-Bmjnk0zI.js"></script>
+      <script type="module" crossorigin src="./assets/jsonConverter-DoHO_Kyf.js"></script>
+      <script type="module" crossorigin src="./assets/apiConverter-y_IUt10X.js"></script>
+      <script type="module" crossorigin src="./assets/differenceOperator-C4iSVERk.js"></script>
+      <script type="module" crossorigin src="./assets/intersectsOperator-yXS3yt0N.js"></script>
+      <script type="module" crossorigin src="./assets/lengthOperator-BJcn-za9.js"></script>
+      <script type="module" crossorigin src="./assets/TimeExtent-CgOcczAn.js"></script>
+      <script type="module" crossorigin src="./assets/Layer-BmvJ3VZq.js"></script>
+      <script type="module" crossorigin src="./assets/layerUtils-DX4QzVWt.js"></script>
+      <script type="module" crossorigin src="./assets/defaults-MHAZwHOv.js"></script>
+      <script type="module" crossorigin src="./assets/jsonUtils-DXhVTycC.js"></script>
+      <script type="module" crossorigin src="./assets/UpdatingHandles-9xQHGmda.js"></script>
+      <script type="module" crossorigin src="./assets/spatialReferenceEllipsoidUtils-PxxUzqn7.js"></script>
+      <script type="module" crossorigin src="./assets/GeographicTransformation-BPm84TkV.js"></script>
+      <script type="module" crossorigin src="./assets/projectionUtils-RshbGylK.js"></script>
+      <script type="module" crossorigin src="./assets/GraphicsCollection-BMMQ-pU1.js"></script>
+      <script type="module" crossorigin src="./assets/utils-DI_Q3ez7.js"></script>
+      <script type="module" crossorigin src="./assets/parser-CCmFvg8C.js"></script>
+      <script type="module" crossorigin src="./assets/jsonUtils-Dw35mhJl.js"></script>
+      <script type="module" crossorigin src="./assets/BlendLayer-DT4aaMKZ.js"></script>
+      <script type="module" crossorigin src="./assets/ScaleRangeLayer-DoV8vp7U.js"></script>
+      <script type="module" crossorigin src="./assets/ElevationInfo-lDSETwCx.js"></script>
+      <script type="module" crossorigin src="./assets/GraphicsLayer-DcfhBcCT.js"></script>
+      <script type="module" crossorigin src="./assets/editableLayers-B5XVzDJm.js"></script>
+      <script type="module" crossorigin src="./assets/layerUtils-DI1AKKPQ.js"></script>
+      <script type="module" crossorigin src="./assets/PropertiesPool-Boh4sSwP.js"></script>
+      <script type="module" crossorigin src="./assets/InputManager-BMRLYFHp.js"></script>
+      <script type="module" crossorigin src="./assets/keybindings-CFQHd-p_.js"></script>
+      <script type="module" crossorigin src="./assets/LabelOptions-BYJnAGPm.js"></script>
+      <script type="module" crossorigin src="./assets/TooltipOptions-BXBkfatX.js"></script>
+      <script type="module" crossorigin src="./assets/Units-tAcEIkPH.js"></script>
+      <script type="module" crossorigin src="./assets/InteractiveToolOptions-DGuBk0Ud.js"></script>
+      <script type="module" crossorigin src="./assets/SketchLabelOptions-CqUe1u--.js"></script>
+      <script type="module" crossorigin src="./assets/asyncUtils-CvGQzouC.js"></script>
+      <script type="module" crossorigin src="./assets/Settings-B0PN5hn7.js"></script>
+      <script type="module" crossorigin src="./assets/MultiOriginJSONSupport-BdNBVKfw.js"></script>
+      <script type="module" crossorigin src="./assets/SnappingOptions-CIev_BlO.js"></script>
+      <script type="module" crossorigin src="./assets/SnappingOptions-BjW5FM4i.js"></script>
+      <script type="module" crossorigin src="./assets/Field-Cdak6Ixr.js"></script>
+      <script type="module" crossorigin src="./assets/typeUtils-CAVYz4Sy.js"></script>
+      <script type="module" crossorigin src="./assets/QuantizationParameters-DR1toFQV.js"></script>
+      <script type="module" crossorigin src="./assets/StatisticDefinition-BdO2hSZp.js"></script>
+      <script type="module" crossorigin src="./assets/Query-BBpmsSHV.js"></script>
+      <script type="module" crossorigin src="./assets/snappingUtils-B_g0jSjW.js"></script>
+      <script type="module" crossorigin src="./assets/geodesicUtils-BmPyKqKg.js"></script>
+      <script type="module" crossorigin src="./assets/plane-Bq5cwk6t.js"></script>
+      <script type="module" crossorigin src="./assets/sphere-BL0hpipq.js"></script>
+      <script type="module" crossorigin src="./assets/closestPointOnCurve-CAs20Y2h.js"></script>
+      <script type="module" crossorigin src="./assets/constraints-E5v6vzxs.js"></script>
+      <script type="module" crossorigin src="./assets/EdgeSnappingCandidate-CANnorkW.js"></script>
+      <script type="module" crossorigin src="./assets/DrapedEdgeSnappingCandidate-j-6xJB7V.js"></script>
+      <script type="module" crossorigin src="./assets/IntersectionSnappingCandidate-BgH2N4Kk.js"></script>
+      <script type="module" crossorigin src="./assets/LineSnappingCandidate-Dsm8QUd9.js"></script>
+      <script type="module" crossorigin src="./assets/RightAngleTriangleSnappingCandidate-C3Q1BEae.js"></script>
+      <script type="module" crossorigin src="./assets/viewUtils-zOkQjsuV.js"></script>
+      <script type="module" crossorigin src="./assets/viewUtils-CPgOpwmX.js"></script>
+      <script type="module" crossorigin src="./assets/VertexSnappingCandidate-CnpcsC-k.js"></script>
+      <script type="module" crossorigin src="./assets/mapCollectionUtils-BXzFnRe0.js"></script>
+      <script type="module" crossorigin src="./assets/intl-BEwJEKd5.js"></script>
+      <script type="module" crossorigin src="./assets/workers-Dx9kEjpt.js"></script>
+      <script type="module" crossorigin src="./assets/workers-C-6sCRs0.js"></script>
+      <script type="module" crossorigin src="./assets/WorkerHandle-4K8JfZqB.js"></script>
+      <script type="module" crossorigin src="./assets/GeometryWorkerHandle-BOFlVm2G.js"></script>
+      <script type="module" crossorigin src="./assets/hitTestSelectUtils-QRi-KdzA.js"></script>
+      <script type="module" crossorigin src="./assets/screenUtils-CKJr8WN-.js"></script>
+      <script type="module" crossorigin src="./assets/SketchViewModel-DARkv_HV.js"></script>
+      <script type="module" crossorigin src="./assets/controllers-Cqu5fTYW.js"></script>
+      <script type="module" crossorigin src="./assets/useT9n-C5edv7vs.js"></script>
+      <script type="module" crossorigin src="./assets/calcite-loader-B0n8uCbI.js"></script>
+      <script type="module" crossorigin src="./assets/calcite-icon-DHMuht21.js"></script>
+      <script type="module" crossorigin src="./assets/useFocusable-DpnXcCPN.js"></script>
+      <script type="module" crossorigin src="./assets/useInteractive-iAjOoXhD.js"></script>
+      <script type="module" crossorigin src="./assets/useFormTrigger-DX8cPhYs.js"></script>
+      <script type="module" crossorigin src="./assets/calcite-action-BVHzvQ5P.js"></script>
+      <script type="module" crossorigin src="./assets/manager-CJMnTULk.js"></script>
+      <script type="module" crossorigin src="./assets/useFocusTrap-BNK0-4y_.js"></script>
+      <script type="module" crossorigin src="./assets/calcite-popover-sVTojRpk.js"></script>
+      <script type="module" crossorigin src="./assets/calcite-action-menu-D0M2lOwW.js"></script>
+      <script type="module" crossorigin src="./assets/calcite-action-group-FO7JPMhH.js"></script>
+      <script type="module" crossorigin src="./assets/useCancelable-BvSsXZdF.js"></script>
+      <script type="module" crossorigin src="./assets/calcite-action-bar-LadvbIPO.js"></script>
+      <script type="module" crossorigin src="./assets/calcite-scrim-CajIhHp5.js"></script>
+      <script type="module" crossorigin src="./assets/calcite-panel-DK7wjozY.js"></script>
+      <script type="module" crossorigin src="./assets/calcite-dropdown-D96sKPVf.js"></script>
+      <script type="module" crossorigin src="./assets/calcite-dropdown-item-B3xo_4L-.js"></script>
+      <script type="module" crossorigin src="./assets/sortable-167WstuE.js"></script>
+      <script type="module" crossorigin src="./assets/useLabel-DJ1zA6eW.js"></script>
+      <script type="module" crossorigin src="./assets/useForm-CuMoGbTs.js"></script>
+      <script type="module" crossorigin src="./assets/calcite-switch-CGVPKmzM.js"></script>
+      <script type="module" crossorigin src="./assets/calcite-block-CT-rOUfp.js"></script>
+      <script type="module" crossorigin src="./assets/calcite-label-Dl1_aGjF.js"></script>
+      <script type="module" crossorigin src="./assets/calcite-tooltip-BQfLH_P0.js"></script>
+      <script type="module" crossorigin src="./assets/calcite-input-message-BVbQpHVp.js"></script>
+      <script type="module" crossorigin src="./assets/widget-C-WQ4cEQ.js"></script>
+      <script type="module" crossorigin src="./assets/Widget-b4VONKXC.js"></script>
+      <script type="module" crossorigin src="./assets/VisibleElements-BvbkDC4S.js"></script>
+      <script type="module" crossorigin src="./assets/ClipArea-DPz94Zvh.js"></script>
+      <script type="module" crossorigin src="./assets/ClipRect-DBRxFdS-.js"></script>
+      <script type="module" crossorigin src="./assets/colorRamps-CV0YloD2.js"></script>
+      <script type="module" crossorigin src="./assets/ColorStop-wjPkVFXo.js"></script>
+      <script type="module" crossorigin src="./assets/visualVariableUtils-C8ju0IAe.js"></script>
+      <script type="module" crossorigin src="./assets/commonProperties-CRX1DAUH.js"></script>
+      <script type="module" crossorigin src="./assets/SimpleRenderer-BVOxXY7b.js"></script>
+      <script type="module" crossorigin src="./assets/diffUtils-BnXIdo7t.js"></script>
+      <script type="module" crossorigin src="./assets/RendererLegendOptions-Cz2CJaSu.js"></script>
+      <script type="module" crossorigin src="./assets/styleUtils-COWKB42W.js"></script>
+      <script type="module" crossorigin src="./assets/UniqueValueRenderer-iFU0KRKK.js"></script>
+      <script type="module" crossorigin src="./assets/AttachmentQuery-BZEGmQNY.js"></script>
+      <script type="module" crossorigin src="./assets/NormalizationBinParametersMixin-DWRhTnv2.js"></script>
+      <script type="module" crossorigin src="./assets/RelationshipQuery-BEsDLRTX.js"></script>
+      <script type="module" crossorigin src="./assets/featureLayerUtils-tbFJP3-4.js"></script>
+      <script type="module" crossorigin src="./assets/graphicOriginUtils-CFsetLVU.js"></script>
+      <script type="module" crossorigin src="./assets/basemapDefinitions-BoL0zMuC.js"></script>
+      <script type="module" crossorigin src="./assets/basemapUtils-BLN4LITI.js"></script>
+      <script type="module" crossorigin src="./assets/utils-DIQ-V0YC.js"></script>
+      <script type="module" crossorigin src="./assets/featureUtils-BI1AsW58.js"></script>
+      <script type="module" crossorigin src="./assets/normalizeUtilsCommon-B3iZOm5U.js"></script>
+      <script type="module" crossorigin src="./assets/normalizeUtils-DK1wSLdV.js"></script>
+      <script type="module" crossorigin src="./assets/drapedUtils-DQFtihT9.js"></script>
+      <script type="module" crossorigin src="./assets/highlightUtils-DyYdCenk.js"></script>
+      <script type="module" crossorigin src="./assets/selectionUtils-Gwowext3.js"></script>
+      <script type="module" crossorigin src="./assets/esri-DUb34uU9.js"></script>
+      <script type="module" crossorigin src="./assets/main-BOvPjnTD.js"></script>
+      <script type="module" crossorigin src="./assets/multi-ramp-BOmEks_C.js"></script>
+      <link rel="stylesheet" crossorigin href="./assets/store-CPClLrz-.css">
+      <link rel="stylesheet" crossorigin href="./assets/esri-DISsh4Ik.css">
+      <link rel="stylesheet" crossorigin href="./assets/main-BOttSuUu.css">
+    </head>
+    <body style="margin: 0">
+        <noscript>
+            <strong
+                >We're sorry but ramp-core doesn't work properly without JavaScript enabled. Please enable it to
+                continue.</strong
+            >
+        </noscript>
+
+        <div id="IE"></div>
+        <div id="top-row" style="display: flex; height: 50vh">
+            <div id="app" style="flex-grow: 1"></div>
+            <div id="app2" style="width: 390px"></div>
+        </div>
+        <div id="app3" style="height: 50vh"></div>
+
+    </body>
+</html>

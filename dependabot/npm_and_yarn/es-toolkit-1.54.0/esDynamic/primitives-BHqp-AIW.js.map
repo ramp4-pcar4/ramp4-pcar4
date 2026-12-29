@@ -1,0 +1,1 @@
+{"version":3,"file":"primitives-BHqp-AIW.js","names":[],"sources":["../../node_modules/@arcgis/core/symbols/support/primitives.js"],"sourcesContent":["/* COPYRIGHT Esri - https://js.arcgis.com/5.2/LICENSE.txt */\nconst e=`circle`,t=`sphere`;export{e as defaultIconPrimitive,t as defaultObjectPrimitive};\n"],"ignoreList":[0],"mappings":";AACA,IAAM,IAAE,UAAS,IAAE"}

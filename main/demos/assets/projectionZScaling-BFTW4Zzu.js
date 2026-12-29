@@ -1,0 +1,1 @@
+import{_m as e,ym as t}from"./store-TWKLRqul.js";import{n}from"./zscale-CnPiwT3r.js";function r(r,i,a){let o;for(let s of r)if(!(!s||!t(s)||`vertexAttributes`in s)){if(!o){let t=`type`in s?s.type:e(s);if(o=n(t,i,a),!o)return}o(s)}}export{r as t};

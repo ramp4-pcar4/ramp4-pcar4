@@ -1,0 +1,1 @@
+import{Ly as e}from"./store-DhUviPi-.js";import{n as t}from"./decorators-CzVLqljK.js";import{n,t as r}from"./FeatureLikeLayerView-COZmk9qT.js";var i=class extends r{constructor(){super(...arguments),this.layer=null}},a=class extends n(i){};a=e([t(`esri.views.2d.layers.KnowledgeGraphSublayerView2D`)],a);var o=a;export{o as default};

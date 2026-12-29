@@ -1,0 +1,1 @@
+import{D as e,i as t,r as n}from"./layerUtils-DAW1DE9I.js";function r(e){return typeof e==`object`&&!!e&&`loaded`in e&&e.loaded===!0&&`type`in e}function i(i){return!(!r(i)||!t(i)?.operations?.supportsEditing||`editingEnabled`in i&&!n(i)||e(i))}export{i as t};

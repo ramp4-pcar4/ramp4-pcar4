@@ -1,0 +1,1 @@
+import{gm as e,vm as t}from"./store-DhUviPi-.js";import{n}from"./zscale-BiOSnNag.js";function r(r,i,a){let o;for(let s of r)if(!(!s||!t(s)||`vertexAttributes`in s)){if(!o){let t=`type`in s?s.type:e(s);if(o=n(t,i,a),!o)return}o(s)}}export{r as t};

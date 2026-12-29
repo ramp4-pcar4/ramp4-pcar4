@@ -1,0 +1,1 @@
+import{r as e}from"./rolldown-runtime-BCiCTKAo.js";import{Jc as t,Xc as n,ll as r}from"./store-TWKLRqul.js";import{a as i,o as a,s as o,t as s}from"./apiConverter-mdyULeky.js";var c=e({differenceExecute:()=>l});function l(e,t){let r=a(e);return o(n(i(e),i(t),s(r)),r)}function u(e,t){return r(`differenceOperator`,`execute`,`differenceExecute`),l(e,t)}t();export{u as n,c as t};

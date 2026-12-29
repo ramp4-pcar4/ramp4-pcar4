@@ -1,0 +1,1 @@
+import{Sg as e,ll as t}from"./store-TWKLRqul.js";import{c as n,i as r}from"./jsonConverter-B_fx1Nr4.js";function i(t,i={}){let{unit:a}=i,o=n(t).calculateLength2D(),s=r(t);return o&&a&&s&&(o=e(o,s,a)),o}function a(e,n={}){return t(`json.lengthOperator`,`execute`,`lengthExecute`),i(e,n)}export{a as execute,i as lengthExecute};

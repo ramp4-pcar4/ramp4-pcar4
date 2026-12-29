@@ -1,0 +1,1 @@
+import{Up as e}from"./store-TWKLRqul.js";import{t}from"./SpatialReference-d9cOm4rX.js";import{r as n}from"./spatialReferenceEllipsoidUtils-0kJ8eNMQ.js";import"./boundedPlane-BivFLgek.js";import"./sphere-C8mbTv-T.js";e();function r(e,r){return e?n(r):r.isGeographic?t.PlateCarree:r}e();export{r as t};
